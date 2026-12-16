@@ -1,0 +1,66 @@
+À MON GENRE — MODE D'EMPLOI
+===========================
+
+1. Ouvrir l'application
+------------------------
+Décompresse le dossier, puis double-clique sur index.html : il s'ouvre dans
+ton navigateur (Chrome, Firefox, Safari, Edge), sur ordinateur comme sur
+téléphone. Aucune installation, aucune connexion Internet nécessaire.
+Pour l'utiliser sur téléphone : envoie-toi index.html (par mail ou messagerie)
+et ouvre-le, ou héberge-le (voir point 3).
+
+2. Ce que contient l'application
+--------------------------------
+- 13 catégories activables en haut de l'écran (bouton allumé = section
+  affichée, bouton éteint = section entièrement masquée).
+- Accueil, « De quoi as-tu besoin ? », mots doux et charte, journal intime,
+  entraide, démarches (prénom, état civil, lettres), documents officiels,
+  annuaire d'associations, lois et recours, santé et familles, vie quotidienne,
+  espace pro EN CONSTRUCTION (aucune offre active, aucun paiement), lexique
+  et FAQ.
+- Profils multiples stockés uniquement dans le navigateur (localStorage).
+- Code de verrouillage facultatif de 4 à 8 chiffres : c'est un ÉCRAN DE
+  VERROUILLAGE, pas un chiffrement (écrit clairement dans l'application).
+- Export / import de sauvegarde, rappel si la dernière sauvegarde a plus de
+  30 jours, effacement complet possible.
+- Mode discret, sortie rapide (vers la météo), tutoriel en 12 étapes.
+- Rien n'est publié automatiquement : les partages Facebook se font par
+  copier-coller ou téléchargement de la carte d'humeur.
+
+3. Obtenir un lien public à partager sur Facebook
+--------------------------------------------------
+L'application est un seul fichier statique : il faut le déposer chez un
+hébergeur gratuit, ce qui donne une adresse publique (https) à coller dans
+une publication Facebook.
+- Méthode la plus simple : va sur https://app.netlify.com/drop, créé un compte
+  gratuit, puis glisse-dépose le dossier a-mon-genre (ou le fichier index.html).
+  Tu obtiens tout de suite une adresse du type https://nom.netlify.app
+- Autres solutions : GitHub Pages, Cloudflare Pages, tiiny.host (glisser un
+  fichier, offre gratuite).
+- Personne n'a besoin de compte pour utiliser l'application.
+- Important : une mise à jour du fichier ne se propage pas aux personnes qui
+  l'ont déjà ouvert ; elles gardent la version qu'elles ont chargée.
+
+4. Données et vie privée
+-------------------------
+- Tout est enregistré dans le navigateur de la personne (localStorage) ;
+  rien n'est envoyé sur Internet par l'application.
+- Si la personne vide les données du navigateur ou change de téléphone sans
+  avoir exporté sa sauvegarde, son profil est perdu.
+- Le fichier de sauvegarde exporté est en clair : à garder dans un endroit sûr.
+
+5. Annuaire, lois, tarifs
+-------------------------
+- Les associations, numéros et textes de loi ont été vérifiés sur des sources
+  officielles ou sur les sites des structures (décembre 2026). L'annuaire
+  n'est pas exhaustif et les coordonnées évoluent : chaque fiche renvoie au
+  site de l'association.
+- L'espace pro affiche « En construction — Bientôt disponible — offres non
+  actives pour le moment » et les tarifs prévisionnels TTC ; aucun paiement
+  n'est possible.
+
+6. Modifier le contenu plus tard
+--------------------------------
+Ouvre index.html dans un éditeur de texte. Le tableau ASSOS contient
+l'annuaire, ETAPES_TUTO le tutoriel, MOTS les mots doux, QUESTIONS les
+questions du jour. Les textes des sections sont dans le HTML.
