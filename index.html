@@ -161,6 +161,14 @@ body.discret .titre h2::before{content:"Notes — "}
 .erreur{color:#ffd0d0;font-size:.9rem;min-height:1.2em}
 .pied{text-align:center;color:var(--doux);font-size:.8rem;margin-top:30px;padding-top:14px;border-top:1px solid var(--bord)}
 
+/* Bouton flottant « Remonter en haut », visible après défilement */
+#btnHaut{position:fixed;right:clamp(12px,3vw,24px);bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:70;display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--prune);background:var(--prune);color:#fff;border-radius:999px;padding:10px 16px;font-size:.88rem;font-weight:600;box-shadow:0 6px 20px rgba(60,30,60,.28);opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .2s ease,transform .2s ease,visibility .2s;min-height:44px;max-width:calc(100vw - 24px)}
+#btnHaut.visible{opacity:1;visibility:visible;transform:none}
+#btnHaut:hover{background:var(--prune-fonce)}
+#btnHaut:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+body.discret #btnHaut{background:#555;border-color:#555;box-shadow:none}
+@media (prefers-reduced-motion:reduce){#btnHaut{transition:none}}
+
 @media (max-width:620px){
   h1{font-size:1.6rem}.hero h1{font-size:1.7rem}
   main{padding:12px 10px 80px}
@@ -169,7 +177,7 @@ body.discret .titre h2::before{content:"Notes — "}
   #cats{padding:4px 10px 4px}
 }
 @media print{
-  #topbar,.actions,.btn,.modal,#verrou,.bar2{display:none!important}
+  #topbar,.actions,.btn,.modal,#verrou,.bar2,#btnHaut{display:none!important}
   .section{display:block!important}
   body{background:#fff}
 }
@@ -675,7 +683,7 @@ body.discret .titre h2::before{content:"Notes — "}
     </ul>
   </div>
 
-  <button class="btn clair" onclick="window.scrollTo({top:0,behavior:'smooth'})">Remonter en haut</button>
+  <button class="btn clair" onclick="remonterHaut()">Remonter en haut</button>
 </section>
 
 <section class="section" id="sec-pro" data-cat="pro">
@@ -769,6 +777,8 @@ body.discret .titre h2::before{content:"Notes — "}
   </div>
 </section>
 </main>
+
+<button id="btnHaut" type="button" onclick="remonterHaut()" aria-label="Remonter tout en haut de la page" title="Remonter tout en haut de la page"><span aria-hidden="true">↑</span> <span>Remonter en haut</span></button>
 
 <div class="modal" id="modalComptes" role="dialog" aria-modal="true" aria-labelledby="titreComptes">
   <div class="boite">
@@ -1572,6 +1582,17 @@ function rendrePasseport(){
 }
 function revoquerPasseport(){ if(!P) return; if(confirm('Révoquer et effacer ton passeport inclusion ? Le numéro sera perdu.')){ P.passeport = null; sauverProfil(); rendrePasseport(); } }
 
+/* ========== RETOUR EN HAUT ========== */
+function majBtnHaut(){
+  const b = $('btnHaut'); if(!b) return;
+  b.classList.toggle('visible', window.scrollY > 320);
+}
+function remonterHaut(){
+  const doux = !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  window.scrollTo({top:0, behavior: doux ? 'smooth' : 'auto'});
+  const l = document.querySelector('#topbar .logo'); if(l) l.focus({preventScroll:true});
+}
+
 /* ========== INITIALISATION ========== */
 function attribuerRefs(){
   document.querySelectorAll('main [onclick]').forEach(el => {
@@ -1594,7 +1615,8 @@ function init(){
   chargerProfil();
   if(P && P.code && sessionStorage.getItem('amg_deverrouille') !== courant) $('verrou').classList.add('ouvert');
   rendreTout();
-  window.addEventListener('scroll', () => { const t = $('topbar'); if(t) t.classList.toggle('compact', window.scrollY > 140); }, {passive:true});
+  window.addEventListener('scroll', () => { const t = $('topbar'); if(t) t.classList.toggle('compact', window.scrollY > 140); majBtnHaut(); }, {passive:true});
+  majBtnHaut();
   $('verrouCode').addEventListener('keydown', e => { if(e.key === 'Enter') tenterDeverrouillage(); });
   document.querySelectorAll('.modal').forEach(m => m.addEventListener('click', e => { if(e.target === m) m.classList.remove('ouvert'); }));
   document.addEventListener('keydown', e => { if(e.key === 'Escape'){ document.querySelectorAll('.modal.ouvert').forEach(m => m.classList.remove('ouvert')); } });
