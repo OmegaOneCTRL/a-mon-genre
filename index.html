@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="À Mon Genre — espace communautaire et d'entraide par et pour les personnes trans. Un espace créé par une femme trans, pour la communauté.">
+<title>À Mon Genre</title>
+<style>
+:root{
+  --fond:#fbf6f3; --carte:#ffffff; --texte:#2c2431; --doux:#65586c;
+  --prune:#7b3f7a; --prune-fonce:#5a2b59; --rose:#e7a7c6; --rose-pale:#fbe9f2;
+  --or:#f2b45f; --vert:#4f8a72; --vert-pale:#e6f2ec; --bord:#eadde6;
+  --ombre:0 4px 18px rgba(70,40,70,.08); --r:18px;
+  --serif:Georgia,'Times New Roman',serif; --sans:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);color:var(--texte);background:var(--fond);line-height:1.55;font-size:16px}
+h1,h2,h3{font-family:var(--serif);line-height:1.2;color:var(--prune-fonce)}
+h1{font-size:1.9rem;margin:.2em 0 .3em}
+h2{font-size:1.5rem;margin:0 0 .4em}
+h3{font-size:1.15rem;margin:1.1em 0 .3em}
+p{margin:.5em 0}
+a{color:var(--prune);text-decoration-thickness:1px;text-underline-offset:2px}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px;border-radius:6px}
+img{max-width:100%}
+
+#topbar{position:sticky;top:0;z-index:60;background:rgba(251,246,243,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--bord);transition:padding .2s}
+#topbar.compact .bar1{padding:4px 12px}
+#topbar.compact .logo{font-size:1.05rem}
+#topbar.compact .bar2{padding:2px 12px 4px}
+.bar1{display:flex;align-items:center;gap:8px;padding:8px 14px 4px;flex-wrap:wrap}
+.logo{background:none;border:0;font-family:var(--serif);font-size:1.35rem;font-weight:700;color:var(--prune-fonce);padding:0 4px 0 0;letter-spacing:.2px}
+.logo em{color:var(--or);font-style:normal}
+.actions{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.pilule{border:1px solid var(--bord);background:#fff;border-radius:999px;padding:7px 13px;font-size:.86rem;color:var(--texte);min-height:40px}
+.pilule:hover{background:var(--rose-pale)}
+.pilule.sombre{background:var(--prune);color:#fff;border-color:var(--prune)}
+.pilule.sortie{background:#fff3e0;border-color:#f1c58a;color:#6d4300;font-weight:600}
+#cats{display:flex;gap:7px;overflow-x:auto;padding:4px 14px 6px;scrollbar-width:thin}
+.cat{flex:0 0 auto;border-radius:999px;padding:9px 14px;font-size:.9rem;border:1.5px solid var(--prune);background:var(--prune);color:#fff;font-weight:600;min-height:42px;transition:all .15s}
+.cat.off{background:transparent;color:#a597ab;border-color:#d9ccdf;font-weight:400;text-decoration:line-through}
+.cat.off:hover{background:var(--rose-pale);color:var(--prune)}
+.bar2{display:flex;align-items:center;gap:6px;padding:2px 14px 8px;flex-wrap:wrap}
+.bar2 button{border:1px solid var(--bord);background:#fff;border-radius:999px;padding:6px 12px;font-size:.82rem;min-height:36px}
+.bar2 button:hover{background:var(--rose-pale)}
+#compteur{font-size:.82rem;color:var(--doux);margin:0 4px}
+
+main{max-width:960px;margin:0 auto;padding:18px 14px 90px}
+.section{display:none;animation:apparait .25s ease}
+.section.on{display:block}
+@keyframes apparait{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.section > .titre{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 10px}
+.section > .titre h2{margin:0}
+.intro{color:var(--doux);font-size:1rem}
+.carte{background:var(--carte);border:1px solid var(--bord);border-radius:var(--r);padding:18px;margin:14px 0;box-shadow:var(--ombre)}
+.carte.rose{background:var(--rose-pale);border-color:#f2cfe1}
+.carte.vert{background:var(--vert-pale);border-color:#cbe3d7}
+.carte.or{background:#fff6e8;border-color:#f5d9ae}
+.carte h3:first-child,.carte h2:first-child{margin-top:0}
+.grille{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.grille .carte{margin:0}
+.petit{font-size:.86rem;color:var(--doux)}
+.tres-petit{font-size:.78rem;color:var(--doux)}
+.badge{display:inline-block;background:var(--rose-pale);color:var(--prune-fonce);border-radius:999px;padding:2px 10px;font-size:.76rem;font-weight:600;border:1px solid #f0c9de}
+.badge.vert{background:var(--vert-pale);color:#2f5f4b;border-color:#bfdccf}
+.badge.or{background:#fff1d9;color:#7a4d00;border-color:#f3d093}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--prune);background:var(--prune);color:#fff;border-radius:999px;padding:9px 16px;font-size:.9rem;font-weight:600;text-decoration:none;min-height:42px;margin:3px 4px 3px 0}
+.btn:hover{background:var(--prune-fonce)}
+.btn.clair{background:#fff;color:var(--prune)}
+.btn.clair:hover{background:var(--rose-pale)}
+.btn.doux{background:var(--rose-pale);color:var(--prune-fonce);border-color:#eec4da}
+.btn.petit{padding:6px 12px;font-size:.82rem;min-height:36px;font-weight:500}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+label.champ{display:block;font-size:.86rem;font-weight:600;color:var(--prune-fonce);margin:10px 0 3px}
+input[type=text],input[type=password],input[type=number],input[type=date],input[type=email],input[type=tel],select,textarea{width:100%;padding:10px 12px;border:1px solid var(--bord);border-radius:12px;background:#fff;font:inherit;color:var(--texte)}
+textarea{min-height:110px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--rose);border-color:var(--prune)}
+.ligne{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ligne > *{flex:1 1 160px}
+.ligne > .btn,.ligne > .auto{flex:0 0 auto}
+.choix{display:flex;gap:6px;flex-wrap:wrap}
+.choix button{border:1.5px solid var(--bord);background:#fff;border-radius:12px;padding:8px 12px;font-size:.86rem}
+.choix button.actif{background:var(--prune);color:#fff;border-color:var(--prune)}
+ul.propre{padding-left:1.2em;margin:.4em 0}
+ul.propre li{margin:.3em 0}
+.puces{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.puce{background:#fff;border:1px solid var(--bord);border-radius:999px;padding:6px 12px;font-size:.82rem}
+.puce.actif{background:var(--prune);color:#fff;border-color:var(--prune)}
+hr{border:0;border-top:1px solid var(--bord);margin:18px 0}
+.centre{text-align:center}
+
+.hero{background:linear-gradient(150deg,#7b3f7a,#b0628f 55%,#e79db9);color:#fff;border-radius:26px;padding:30px 22px;text-align:center;box-shadow:var(--ombre)}
+.hero h1{color:#fff;font-size:2.1rem;margin:.1em 0}
+.hero p{opacity:.95;max-width:620px;margin:.5em auto}
+.logo-amg{width:88px;height:88px;margin:0 auto 8px;display:block}
+.hero .btn{background:#fff;color:var(--prune-fonce);border-color:#fff}
+.hero .btn.clair{background:transparent;color:#fff;border-color:#ffffffaa}
+
+details{border:1px solid var(--bord);border-radius:14px;padding:10px 14px;margin:8px 0;background:#fff}
+details summary{cursor:pointer;font-weight:600;color:var(--prune-fonce);list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"＋ ";color:var(--or)}
+details[open] summary::before{content:"－ "}
+
+.humeurs{display:flex;gap:6px;flex-wrap:wrap}
+.humeur{flex:1 1 80px;border:2px solid var(--bord);background:#fff;border-radius:14px;padding:8px 4px;text-align:center;font-size:.8rem}
+.humeur span{display:block;font-size:1.6rem;line-height:1.1}
+.humeur.actif{border-color:var(--prune);background:var(--rose-pale)}
+input[type=range]{width:100%;accent-color:var(--prune)}
+.entree{border-left:4px solid var(--rose);padding:8px 12px;margin:8px 0;background:#fff;border-radius:0 12px 12px 0}
+.entree .date{font-size:.78rem;color:var(--doux);font-weight:600}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px}
+.cal div{aspect-ratio:1;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:.78rem;background:#fff;border:1px solid var(--bord)}
+.cal .vide{visibility:hidden}
+.cal .auj{border:2px solid var(--prune);font-weight:700}
+.cal .tete{background:none;border:0;font-weight:700;color:var(--doux)}
+#graphique{width:100%;height:190px}
+img.carte-humeur{max-width:280px;border-radius:16px;box-shadow:var(--ombre);margin-top:10px}
+
+#carteZone{position:relative;background:linear-gradient(160deg,#eef4f8,#e7eef7);border-radius:18px;border:1px solid var(--bord);overflow:hidden}
+#carteSvg{display:block;width:100%;height:auto}
+.point{cursor:pointer}
+.asso{display:flex;gap:10px;justify-content:space-between;align-items:flex-start;border:1px solid var(--bord);background:#fff;border-radius:14px;padding:12px;margin:8px 0}
+.asso h4{margin:0 0 2px;font-size:1rem;color:var(--prune-fonce)}
+.asso .étoile{background:none;border:0;font-size:1.4rem;line-height:1;padding:4px}
+.asso .étoile.on{color:#e0a100}
+
+.modal{position:fixed;inset:0;background:rgba(40,25,45,.55);z-index:100;display:none;align-items:center;justify-content:center;padding:14px}
+.modal.ouvert{display:flex}
+.modal .boite{background:var(--fond);border-radius:22px;max-width:560px;width:100%;max-height:92vh;overflow:auto;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.modal .boite h2{margin-top:0}
+.fermer{float:right;background:none;border:0;font-size:1.5rem;line-height:1;color:var(--doux)}
+
+.tarif{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px dashed var(--bord)}
+.tarif b{white-space:nowrap;color:var(--prune-fonce)}
+.bientot{background:#fff1d9;border:1px solid #f3d093;color:#7a4d00;border-radius:14px;padding:10px 14px;font-weight:600;font-size:.9rem;margin:10px 0}
+
+body.discret{background:#f4f4f2;color:#333;font-family:Arial,sans-serif}
+body.discret h1,body.discret h2,body.discret h3{font-family:Arial,sans-serif;color:#222}
+body.discret .hero{background:#dcdcdc;color:#222;border-radius:8px}
+body.discret .hero h1,body.discret .hero p{color:#222}
+body.discret .logo{color:#222}
+body.discret .logo em{color:#222}
+body.discret .cat{background:#555;border-color:#555;color:#fff}
+body.discret .cat.off{background:transparent;color:#888;border-color:#bbb}
+body.discret .carte,body.discret .btn,body.discret details{box-shadow:none}
+body.discret .carte{border-color:#ddd;background:#fff}
+body.discret .emojis{display:none}
+body.discret .logo-amg{display:none}
+body.discret .btn{background:#555;border-color:#555}
+body.discret .badge{background:#eee;border-color:#ccc;color:#333}
+body.discret .carte.rose,body.discret .carte.vert,body.discret .carte.or{background:#fff}
+body.discret .titre h2::before{content:"Notes — "}
+
+#verrou{position:fixed;inset:0;z-index:200;background:linear-gradient(160deg,#4a1f49,#7b3f7a);color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
+#verrou.ouvert{display:flex}
+#verrou input{max-width:220px;text-align:center;font-size:1.4rem;letter-spacing:8px;margin:14px auto}
+#verrou h2{color:#fff}
+.erreur{color:#ffd0d0;font-size:.9rem;min-height:1.2em}
+.pied{text-align:center;color:var(--doux);font-size:.8rem;margin-top:30px;padding-top:14px;border-top:1px solid var(--bord)}
+
+@media (max-width:620px){
+  h1{font-size:1.6rem}.hero h1{font-size:1.7rem}
+  main{padding:12px 10px 80px}
+  .carte{padding:14px}
+  .bar1{padding:6px 10px 2px}
+  #cats{padding:4px 10px 4px}
+}
+@media print{
+  #topbar,.actions,.btn,.modal,#verrou,.bar2{display:none!important}
+  .section{display:block!important}
+  body{background:#fff}
+}
+</style>
+</head>
+<body>
+<header id="topbar">
+  <div class="bar1">
+    <button class="logo" onclick="aller('accueil')" aria-label="À Mon Genre, retour à l'accueil">À <em>Mon</em> Genre</button>
+    <div class="actions">
+      <select id="langue" class="pilule" aria-label="Langue des titres" onchange="changerLangue(this.value)">
+        <option value="fr">FR</option><option value="en">EN</option><option value="es">ES</option>
+      </select>
+      <button class="pilule" id="btnDiscret" onclick="basculerDiscret()" title="Mode discret">Discret</button>
+      <button class="pilule sortie" id="btnSortie" onclick="sortieRapide()" title="Quitter immédiatement">Sortie rapide</button>
+      <button class="pilule" id="btnCompte" onclick="ouvrirComptes()">Mon profil</button>
+      <button class="pilule" onclick="ouvrirReglages()" aria-label="Réglages">⚙</button>
+    </div>
+  </div>
+  <nav id="cats" aria-label="Catégories"></nav>
+  <div class="bar2">
+    <button onclick="toutAfficher()">Tout afficher</button>
+    <button onclick="toutMasquer()">Tout masquer</button>
+    <span id="compteur"></span>
+    <button onclick="ouvrirTuto()">Tutoriel</button>
+    <button onclick="ouvrirAideMemoire()">Aide-mémoire</button>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="section on" id="sec-accueil" data-cat="accueil">
+  <div class="hero">
+    <svg class="logo-amg emojis" viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="g1" cx="35%" cy="30%"><stop offset="0" stop-color="#ffe3b3"/><stop offset="1" stop-color="#ff9ec7"/></radialGradient></defs><circle cx="60" cy="60" r="56" fill="url(#g1)" opacity=".95"/><path d="M60 22c8 14 22 16 22 30 0 9-7 15-15 17l7 23H46l7-23c-8-2-15-8-15-17 0-14 14-16 22-30z" fill="#7b3f7a"/><circle cx="60" cy="54" r="6" fill="#fff8ef"/><path d="M31 86c8-6 17-9 29-9s21 3 29 9" stroke="#7b3f7a" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+    <h1 data-en="À Mon Genre" data-es="À Mon Genre">À Mon Genre</h1>
+    <p>Un espace communautaire et d'entraide pour les personnes transgenres.</p>
+    <p><strong>« Un espace créé par une femme trans, pour la communauté. »</strong></p>
+    <button class="btn" onclick="aller('besoins')">De quoi as-tu besoin ?</button>
+    <button class="btn clair" onclick="ouvrirTuto()">Suivre le guide en 12 étapes</button>
+  </div>
+
+  <div class="grille" style="margin-top:16px">
+    <div class="carte rose"><h3>Sans compte, sans serveur</h3><p class="petit">Tout tient dans ton navigateur. Ton profil, ton journal, tes notes restent sur ton appareil. Aucune inscription, aucune base centrale.</p></div>
+    <div class="carte vert"><h3>Plusieurs profils isolés</h3><p class="petit">Tu peux avoir ton profil, celui d'un·e ami·e ou un profil « discret » sur le même appareil. Chacun a ses données, séparées.</p></div>
+    <div class="carte or"><h3>Rien n'est publié sans toi</h3><p class="petit">Chaque partage vers Facebook est un choix : on te prépare un texte ou une image, tu copies, tu colles, tu publies toi-même.</p></div>
+  </div>
+
+  <div class="carte">
+    <h3>Ce que tu trouveras ici</h3>
+    <p class="petit">Des mots doux et une charte de bienveillance, un journal intime qui reste à toi, de l'entraide entre pairs, les démarches administratives expliquées pas à pas, un annuaire d'associations, les lois qui te protègent, la santé, la vie quotidienne, et un espace pro en construction.</p>
+    <p class="petit">Une catégorie peut être éteinte à tout moment : son bouton reste en haut, sa section disparaît complètement. Rien de ce qui est masqué n'apparaît à l'écran, ni titre, ni contenu, ni raccourci.</p>
+  </div>
+
+  <div class="carte vert">
+    <h3>Accessibilité</h3>
+    <p class="petit">Textes agrandissables avec les réglages du téléphone, contrastes forts, boutons larges (42 px minimum), navigation au clavier. Mode discret et sortie rapide accessibles en permanence en haut de l'écran.</p>
+  </div>
+
+  <div class="carte rose centre">
+    <h3>Un espace fragile ensemble</h3>
+    <p class="petit">Personne n'est ici pour juger un parcours, une identité, un passing ou un retard. Tu peux lire sans profil, écrire sans publier, et revenir quand tu veux.</p>
+    <button class="btn doux" onclick="motDoux()">Recevoir un mot doux</button>
+    <p id="motDouxTxt" style="font-size:1.05rem;margin-top:8px"></p>
+  </div>
+  <p class="pied">À Mon Genre — application web hors-ligne, gratuite, sans compte. Les informations juridiques et pratiques sont données à titre indicatif et renvoient aux sources officielles.</p>
+</section>
+
+<section class="section" id="sec-besoins" data-cat="besoins">
+  <div class="titre"><h2 data-en="What do you need?" data-es="¿Qué necesitas?">De quoi as-tu besoin ?</h2></div>
+  <p class="intro">Tu n'as pas à savoir ce que tu « devrais » faire. Choisis ce qui te ressemble, on t'emmène directement au bon endroit.</p>
+  <div class="grille">
+    <div class="carte"><h3>Comprendre ce qui m'arrive</h3><p class="petit">Lexique, questions fréquentes, parcours possibles.</p><button class="btn doux" onclick="aller('lexique')">Aller au lexique et à la FAQ</button></div>
+    <div class="carte"><h3>Parler à quelqu'un aujourd'hui</h3><p class="petit">Écoute, lignes téléphoniques, associations près de moi.</p><button class="btn doux" onclick="aller('assos')">Ouvrir l'annuaire</button></div>
+    <div class="carte"><h3>Changer de prénom ou de genre</h3><p class="petit">Étapes, formulaires, modèles de lettres, suivi imprimable.</p><button class="btn doux" onclick="aller('admin')">Voir les démarches</button></div>
+    <div class="carte"><h3>Je subis de la transphobie</h3><p class="petit">Ce que dit la loi, comment agir, journal de preuves.</p><button class="btn doux" onclick="aller('lois')">Voir les lois et le guide</button></div>
+    <div class="carte"><h3>Écrire ce que je ressens</h3><p class="petit">Journal intime, humeur, lettre à soi-même.</p><button class="btn doux" onclick="aller('journal')">Ouvrir mon journal</button></div>
+    <div class="carte"><h3>Documenter un changement de prénom</h3><p class="petit">Les sources officielles et les titres exacts à demander.</p><button class="btn doux" onclick="aller('docs')">Voir les documents</button></div>
+    <div class="carte"><h3>Me protéger sur mon téléphone</h3><p class="petit">Code de verrouillage, effacement, sortie rapide, mode discret.</p><button class="btn doux" onclick="ouvrirReglages()">Ouvrir les réglages de sécurité</button></div>
+    <div class="carte"><h3>Aider, donner, accompagner</h3><p class="petit">Offres d'entraide, mentorat, dons, modèles de publications.</p><button class="btn doux" onclick="aller('entraide')">Aller à l'entraide</button></div>
+  </div>
+</section>
+
+<section class="section" id="sec-coeur" data-cat="coeur">
+  <div class="titre"><h2 data-en="Kind words and community" data-es="Palabras amables y comunidad">Mots doux & bienveillance</h2></div>
+
+  <div class="carte rose">
+    <h3>Boîte à mots doux</h3>
+    <p class="petit">Un mot pour toi, ou un mot à laisser à quelqu'un d'autre. Les mots écrits ici restent sur cet appareil.</p>
+    <button class="btn" onclick="motDoux()">Piocher un mot doux</button>
+    <p id="motDouxTxt2" style="font-size:1.05rem"></p>
+    <hr>
+    <label class="champ" for="motPerso">Écrire mon propre mot doux</label>
+    <div class="ligne"><input type="text" id="motPerso" placeholder="Ex. : je suis fier·e de toi"><button class="btn doux auto" onclick="ajouterMotPerso()">Garder</button></div>
+    <div id="motsPersos"></div>
+  </div>
+
+  <div class="carte">
+    <h3>Charte de bienveillance</h3>
+    <ul class="propre">
+      <li><strong>Chacun·e son vécu.</strong> On ne compare pas les parcours et on ne classe personne.</li>
+      <li><strong>Les prénoms et pronoms se respectent.</strong> On utilise ceux que la personne donne, tout de suite.</li>
+      <li><strong>Pas de deadname ni de mégenrage.</strong> Même « pour rire », même « pour expliquer ».</li>
+      <li><strong>Le consentement avant tout.</strong> On ne demande jamais « tu es cis ou trans ? », « tu as été opérée ? », « tu as quoi sous tes vêtements ? ».</li>
+      <li><strong>Confidentialité.</strong> Ce qui se dit ici ne sort pas sans accord.</li>
+      <li><strong>Pas de racisme, de validisme, de grossophobie, de sexualisation.</strong> On accueille les personnes telles qu'elles sont.</li>
+      <li><strong>Face à une erreur, on s'excuse et on corrige</strong> sans se justifier longuement.</li>
+      <li><strong>Personne n'a l'obligation d'expliquer.</strong> Un refus est une réponse complète.</li>
+    </ul>
+    <button class="btn doux" onclick="copierTexte('Charte de bienveillance — À Mon Genre : chacun·e son vécu, prénoms et pronoms respectés, pas de deadname ni de mégenrage, consentement avant tout, confidentialité, respect de toutes les personnes.')">Copier un résumé de la charte</button>
+  </div>
+
+  <div class="carte vert">
+    <h3>Côté allié·es</h3>
+    <p class="petit">Comment soutenir concrètement, sans prendre la parole à la place des personnes concernées.</p>
+    <ul class="propre">
+      <li>Demander <strong>les prénoms et pronoms</strong> et les écrire dans son agenda.</li>
+      <li>Corriger une erreur <strong>discrètement</strong>, sans faire de l'auteur·e le centre de l'attention.</li>
+      <li>Ne pas révéler qu'une personne est trans si elle ne l'a pas dit : c'est de l'outing.</li>
+      <li>Se former, lire, écouter, et <strong>payer</strong> les ressources et les créations des personnes trans.</li>
+      <li>Relayer les offres d'emploi, de logement, de soins : les besoins matériels comptent autant que la visibilité.</li>
+      <li>Dans une association, un club, une entreprise : faire appliquer les règles quand une personne trans est insultée.</li>
+    </ul>
+    <a class="btn clair" href="https://www.defenseurdesdroits.fr/depliant-discriminations-liees-lorientation-sexuelle-et-lidentite-de-genre-174" target="_blank" rel="noopener">Dépliant du Défenseur des droits ↗</a>
+  </div>
+
+  <div class="carte or">
+    <h3>Une phrase juste</h3>
+    <p class="petit">Tu n'as rien à prouver pour mériter du respect. Ton identité n'est pas une opinion que les autres votent.</p>
+  </div>
+</section>
+
+<section class="section" id="sec-journal" data-cat="journal">
+  <div class="titre"><h2 data-en="My private journal" data-es="Mi diario íntimo">Journal intime</h2><span class="badge vert">Reste sur ton appareil</span></div>
+  <p class="intro">Un endroit à toi. Rien n'est envoyé, rien n'est publié. Tu peux écrire une ligne, un paragraphe, ou rien du tout.</p>
+
+  <div class="carte">
+    <h3>Comment je me sens, là</h3>
+    <div class="humeurs" id="humeurs" role="group" aria-label="Choisir une humeur"></div>
+    <label class="champ" for="intensite">Intensité : <output id="intensiteVal">3</output> / 5</label>
+    <input type="range" id="intensite" min="1" max="5" value="3" oninput="document.getElementById('intensiteVal').value=this.value">
+    <label class="champ" for="jTexte">Écriture libre</label>
+    <textarea id="jTexte" placeholder="Ce que tu veux, comme ça vient. Personne ne le lira."></textarea>
+    <p class="petit" style="margin-top:10px"><strong>Question du jour :</strong> <span id="questionJour"></span></p>
+    <div class="ligne">
+      <button class="btn doux auto" onclick="autreQuestion()">Une autre question</button>
+      <button class="btn auto" onclick="enregistrerEntree()">Enregistrer cette entrée</button>
+    </div>
+  </div>
+
+  <div class="carte">
+    <h3>Mon calendrier et mon humeur</h3>
+    <div class="ligne"><button class="btn clair petit auto" onclick="changerMois(-1)">◀ Mois précédent</button><strong id="moisNom" class="auto"></strong><button class="btn clair petit auto" onclick="changerMois(1)">Mois suivant ▶</button></div>
+    <div class="cal" id="calendrier"></div>
+    <h3>Courbe des humeurs</h3>
+    <svg id="graphique" viewBox="0 0 600 190" preserveAspectRatio="none" role="img" aria-label="Graphique des humeurs"></svg>
+    <p class="petit" id="statsHumeur"></p>
+    <h3>Carte d'humeur</h3>
+    <p class="petit">Une jolie carte avec ton humeur du jour, à garder ou à partager si tu le veux.</p>
+    <canvas id="carteCanvas" width="600" height="800" style="max-width:260px;border-radius:16px;display:block"></canvas>
+    <div class="ligne" style="margin-top:8px">
+      <button class="btn doux auto" onclick="dessinerCarte()">Actualiser la carte</button>
+      <button class="btn auto" onclick="telechargerCarte()">Télécharger la carte</button>
+      <button class="btn clair auto" onclick="partagerHumeur()">Partager mon humeur (volontaire)</button>
+    </div>
+    <p class="petit">Le partage ne publie rien : on copie le texte et on télécharge la carte, puis c'est toi qui décides de publier sur Facebook.</p>
+  </div>
+
+  <div class="carte">
+    <h3>Lettre à soi-même</h3>
+    <p class="petit">Écris quelques mots aujourd'hui, ouvre-les dans un mois, six mois, un an.</p>
+    <textarea id="lettreTexte" placeholder="À moi, dans un an…"></textarea>
+    <div class="ligne"><button class="btn auto" onclick="enregistrerLettre()">Sceller la lettre</button></div>
+    <div id="mesLettres"></div>
+  </div>
+
+  <div class="grille">
+    <div class="carte vert">
+      <h3>Gratitude</h3>
+      <p class="petit">Trois petites choses, même minuscules.</p>
+      <div class="ligne"><input type="text" id="gratitudeInput" placeholder="Aujourd'hui, merci pour…"><button class="btn doux auto" onclick="ajouterGratitude()">+</button></div>
+      <ul class="propre" id="listeGratitude"></ul>
+    </div>
+    <div class="carte or">
+      <h3>Objectifs doux</h3>
+      <p class="petit">Un pas, pas une montagne.</p>
+      <div class="ligne"><input type="text" id="objectifInput" placeholder="Mon prochain petit pas"><button class="btn doux auto" onclick="ajouterObjectif()">+</button></div>
+      <ul class="propre" id="listeObjectifs"></ul>
+    </div>
+  </div>
+
+  <div class="carte">
+    <h3>Dernières entrées</h3>
+    <div class="choix" style="margin-bottom:6px">
+      <button onclick="filtreEntrees('toutes',this)" class="actif">Toutes</button>
+      <button onclick="filtreEntrees('7',this)">7 derniers jours</button>
+      <button onclick="filtreEntrees('30',this)">30 derniers jours</button>
+    </div>
+    <div id="listeEntrees"></div>
+    <div class="ligne" style="margin-top:8px"><button class="btn clair auto" onclick="exporterJournal()">Exporter mon journal (.txt)</button></div>
+  </div>
+</section>
+
+<section class="section" id="sec-entraide" data-cat="entraide">
+  <div class="titre"><h2 data-en="Mutual aid" data-es="Ayuda mutua">Entraide, mentorat, dons</h2></div>
+  <p class="intro">Ici, l'entraide se passe sur ton appareil : tu notes ce que tu peux offrir ou demander, et tu décides ensuite de le partager (copier-coller, message, affiche). Aucun serveur ne reçoit quoi que ce soit.</p>
+
+  <div class="carte">
+    <h3>Publier une proposition d'entraide</h3>
+    <div class="ligne">
+      <select id="entType" aria-label="Type"><option value="offre">Je peux offrir</option><option value="demande">Je demande</option></select>
+      <select id="entCat" aria-label="Catégorie"><option>Accompagnement</option><option>Écoute</option><option>Dons de vêtements</option><option>Dons de matériel</option><option>Soutien scolaire</option><option>Aide administrative</option><option>Transport</option><option>Hébergement d'urgence</option><option>Mentorat</option><option>Autre</option></select>
+      <input type="text" id="entVille" placeholder="Ville" aria-label="Ville">
+    </div>
+    <label class="champ" for="entTexte">Ton message</label>
+    <textarea id="entTexte" placeholder="Ex. : je peux accompagner à la mairie, ou donner des vêtements taille M." style="min-height:80px"></textarea>
+    <div class="ligne"><input type="text" id="entContact" placeholder="Contact seulement si tu le veux (jamais obligatoire)"><button class="btn auto" onclick="ajouterEntraide()">Ajouter</button></div>
+    <p class="tres-petit">Ne met pas d'adresse personnelle ni d'infos qui t'identifieraient si tu ne le veux pas.</p>
+    <h3>Filtrer</h3>
+    <div class="ligne"><input type="text" id="entFiltreVille" placeholder="Filtrer par ville" oninput="rendreEntraide()"><select id="entFiltreCat" onchange="rendreEntraide()" aria-label="Filtrer par catégorie"><option value="">Toutes les catégories</option><option>Accompagnement</option><option>Écoute</option><option>Dons de vêtements</option><option>Dons de matériel</option><option>Soutien scolaire</option><option>Aide administrative</option><option>Transport</option><option>Hébergement d'urgence</option><option>Mentorat</option><option>Autre</option></select></div>
+    <div id="listeEntraide"></div>
+  </div>
+
+  <div class="grille">
+    <div class="carte rose"><h3>Accompagner à un rendez-vous</h3><p class="petit">Personne ne devrait aller seule à la mairie, chez un·e médecin ou au commissariat. Marque « Accompagnement » dans une offre, avec la ville. Tu peux aussi demander à une association de l'annuaire : plusieurs proposent un accompagnement.</p><button class="btn doux" onclick="aller('assos')">Voir les associations</button></div>
+    <div class="carte vert"><h3>Dons</h3><p class="petit">Vêtements, rollers, matériel, temps : tu peux proposer un don dans une annonce locale. En France, les dons aux associations sont déductibles des impôts dans les conditions prévues par la loi ; le Refuge indique par exemple 75 % de déductibilité pour un don.</p><button class="btn doux" onclick="aller('assos')">Donner à une association</button></div>
+    <div class="carte or"><h3>Mentorat</h3><p class="petit">Être relu·e pour un CV, un courrier, une démarche : indique le domaine (emploi, administratif, études) et la ville ou « à distance » dans tes annonces.</p></div>
+  </div>
+
+  <div class="carte">
+    <h3>Groupes par thème</h3>
+    <p class="petit">Des idées pour se retrouver, à créer soi-même ou à proposer à une association :</p>
+    <div class="puces"><span class="puce">Groupe de parole</span><span class="puce">Groupe jeunes</span><span class="puce">Groupe parents</span><span class="puce">Groupe ciné-débat</span><span class="puce">Groupe sport</span><span class="puce">Groupe couture</span><span class="puce">Groupe lecture</span></div>
+  </div>
+
+  <div class="carte">
+    <h3>Modèles de publications</h3>
+    <p class="petit">Copie, adapte, publie où tu veux.</p>
+    <details><summary>Rechercher un·e accompagnant·e pour un rendez-vous</summary><p class="petit">Bonjour, je cherche une personne bienveillante pour m'accompagner à un rendez-vous (mairie / médecin / commissariat — à préciser) dans ma ville. Juste de la présence, pas besoin de parler pour moi. Si vous êtes disponible ou si vous connaissez une association qui fait cela, merci de répondre ici ou en message. #ÀMonGenre</p><button class="btn doux petit" onclick="copierTexte(this.previousElementSibling.textContent)">Copier le modèle</button></details>
+    <details><summary>Proposer un don de vêtements ou de matériel</summary><p class="petit">Bonjour, je donne gratuitement [vêtements / chaussures / matériel], taille ou description, à récupérer à [ville, quartier vague]. Je peux les remettre à une personne trans ou à une association. Reply ici, on s'arrange discrètement. #ÀMonGenre</p><button class="btn doux petit" onclick="copierTexte(this.previousElementSibling.textContent)">Copier le modèle</button></details>
+    <details><summary>Présenter un groupe de parole</summary><p class="petit">Bonjour, je lance un petit groupe de parole pour personnes trans et en questionnement, un mercredi soir par mois, dans [ville]. C'est gratuit, sans obligation de parler, la confidentialité est la règle. Écris-moi si tu veux venir ou si tu veux juste en savoir plus. #ÀMonGenre</p><button class="btn doux petit" onclick="copierTexte(this.previousElementSibling.textContent)">Copier le modèle</button></details>
+    <details><summary>Chercher un·e mentor pour un CV ou une démarche</summary><p class="petit">Bonjour, je cherche une personne pour m'aider à relire [mon CV / un courrier / un dossier de demande de changement de prénom]. Je suis dans [ville], ou à distance. Merci beaucoup. #ÀMonGenre</p><button class="btn doux petit" onclick="copierTexte(this.previousElementSibling.textContent)">Copier le modèle</button></details>
+  </div>
+</section>
+
+<section class="section" id="sec-admin" data-cat="admin">
+  <div class="titre"><h2 data-en="Name and gender: the paperwork" data-es="Cambio de nombre y de género: trámites">Démarches : prénom, état civil</h2><span class="badge">Toujours conservée</span></div>
+  <p class="intro">Les étapes françaises, dans l'ordre. Les informations changent : chaque carte renvoie à la source officielle.</p>
+
+  <div class="carte">
+    <h3>Mon suivi, à imprimer ou à télécharger</h3>
+    <p class="petit">Coche au fur et à mesure. Tout reste sur ton appareil.</p>
+    <div id="suiviAdmin"></div>
+    <div class="ligne"><button class="btn doux auto" onclick="imprimerSuivi()">Imprimer le suivi</button><button class="btn clair auto" onclick="telechargerSuivi()">Télécharger le suivi (.txt)</button></div>
+  </div>
+
+  <div class="carte">
+    <h3>1. Changer de prénom : la procédure</h3>
+    <p class="petit">Depuis la loi du 18 novembre 2016, le changement de prénom se demande directement à l'officier de l'état civil, sans justification médicale. L'article 60 du code civil a été modifié par la loi n° 2026-667 du 27 juillet 2026 ; la version en vigueur figure sur Légifrance.</p>
+    <ol class="propre">
+      <li><strong>Rassembler les pièces</strong> : formulaire de demande (Cerfa n° 16233 pour une personne majeure, n° 16234 pour un mineur), copie intégrale de l'acte de naissance datant de moins de 3 mois, pièce d'identité en cours de validité, justificatif de domicile récent.</li>
+      <li><strong>Remplir le formulaire</strong> et écrire en toutes lettres le ou les prénoms demandés.</li>
+      <li><strong>Déposer le dossier</strong> à la mairie de ta résidence, ou à la mairie de ta naissance, ou à l'ambassade/consulat compétent. Un récépissé de dépôt t'est remis.</li>
+      <li><strong>Attendre la décision</strong>. Si l'officier estime que la demande n'a pas d'intérêt légitime, il saisit le procureur de la République ; en cas de refus, le recours se fait devant le juge aux affaires familiales, en étant représenté·e par un avocat.</li>
+      <li><strong>Mettre à jour les actes</strong> d'état civil concernés, puis refaire carte d'identité et passeport.</li>
+    </ol>
+    <div class="ligne">
+      <a class="btn auto" href="https://www.service-public.gouv.fr/particuliers/vosdroits/F885" target="_blank" rel="noopener">Fiche officielle Service-Public.fr ↗</a>
+      <a class="btn clair auto" href="https://www.formulaires.service-public.gouv.fr/cerfas/16233" target="_blank" rel="noopener">Formulaire Cerfa n° 16233 ↗</a>
+      <a class="btn clair auto" href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000033460997/" target="_blank" rel="noopener">Article 60 du code civil (Légifrance) ↗</a>
+    </div>
+  </div>
+
+  <div class="carte">
+    <h3>2. Modifier la mention de sexe à l'état civil</h3>
+    <p class="petit">C'est une démarche distincte, devant le tribunal judiciaire de ton lieu de résidence. La loi ne l'a pas conditionnée à un traitement médical ni à une opération ; le tribunal examine les éléments que tu apportes sur ta vie sociale, ton parcours et ta volonté.</p>
+    <div class="ligne">
+      <a class="btn auto" href="https://www.service-public.gouv.fr/particuliers/vosdroits/F885" target="_blank" rel="noopener">Voir la fiche Service-Public.fr ↗</a>
+      <a class="btn clair auto" href="https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006070721/LEGISCTA000006117357/" target="_blank" rel="noopener">Code civil, changement de sexe ↗</a>
+    </div>
+    <p class="tres-petit">Si une source ne s'ouvre pas, cherche le titre exact sur legifrance.gouv.fr ou service-public.gouv.fr. Aucune information de cette application n'est un avis juridique.</p>
+  </div>
+
+  <div class="carte">
+    <h3>3. Générateur de lettres</h3>
+    <div class="ligne">
+      <select id="lettreType" onchange="genererLettre()" aria-label="Type de lettre">
+        <option value="mairie">Demande de changement de prénom à la mairie</option>
+        <option value="cerfa">Courrier d'accompagnement du dossier Cerfa</option>
+        <option value="employeur">Courrier à l'employeur : prénom d'usage et civilité</option>
+        <option value="banque">Courrier à la banque : prénom d'usage</option>
+        <option value="ecole">Courrier à l'établissement scolaire</option>
+        <option value="procureur">Courrier au procureur / recours après refus</option>
+      </select>
+    </div>
+    <div class="ligne">
+      <input type="text" id="lPrenomActuel" placeholder="Prénom(s) actuels" oninput="genererLettre()">
+      <input type="text" id="lNouveau" placeholder="Prénom(s) demandés" oninput="genererLettre()">
+    </div>
+    <div class="ligne">
+      <input type="text" id="lNom" placeholder="Nom de famille" oninput="genererLettre()">
+      <input type="text" id="lAdresse" placeholder="Adresse" oninput="genererLettre()">
+      <input type="text" id="lVille" placeholder="Ville" oninput="genererLettre()">
+    </div>
+    <label class="champ" for="lettreSortie">Ta lettre</label>
+    <textarea id="lettreSortie" style="min-height:260px"></textarea>
+    <div class="ligne"><button class="btn doux auto" onclick="copierTexte(document.getElementById('lettreSortie').value)">Copier la lettre</button><button class="btn clair auto" onclick="telechargerTexte('lettre-changement-prenom.txt', document.getElementById('lettreSortie').value)">Télécharger (.txt)</button><button class="btn clair auto" onclick="imprimerTexte(document.getElementById('lettreSortie').value)">Imprimer</button></div>
+  </div>
+
+  <div class="carte vert">
+    <h3>À savoir aussi</h3>
+    <ul class="propre">
+      <li><strong>Prénom d'usage :</strong> même sans changement d'état civil, une administration ou un employeur peut utiliser ton prénom d'usage dans ses courriers et supports internes. Le Défenseur des droits recommande ce respect (décision-cadre du 17 juin 2025).</li>
+      <li><strong>Diplômes :</strong> une demande de modification du prénom peut être adressée au service des examens concerné.</li>
+      <li><strong>Passeport et carte d'identité :</strong> la demande de permis de conduire en ligne, sur permisdeconduire.ants.gouv.fr, comporte un motif « changement d'état civil, changement de prénom » et reste gratuite hors photo e-photo.</li>
+      <li><strong>Donne ton dossier à quelqu'un de confiance</strong> si tu ne peux pas y aller, ou demande un accompagnement à une association.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="sec-docs" data-cat="docs">
+  <div class="titre"><h2 data-en="Name-change documents" data-es="Documentos del cambio de nombre">Documents du changement de prénom</h2></div>
+  <p class="intro">Des fiches cliquables vers les sources officielles. Aucun PDF administratif n'est stocké ici : tu vas toujours à la source.</p>
+
+  <div class="grille">
+    <div class="carte"><h3>La procédure complète</h3><p class="petit">Changement de prénom : conditions, pièces, dépôt, recours.</p><a class="btn doux" href="https://www.service-public.gouv.fr/particuliers/vosdroits/F885" target="_blank" rel="noopener">Service-Public.fr — F885 ↗</a></div>
+    <div class="carte"><h3>Le formulaire majeur</h3><p class="petit">Demande de changement de prénom, Cerfa n° 16233 (article 60 du code civil).</p><a class="btn doux" href="https://www.formulaires.service-public.gouv.fr/cerfas/16233" target="_blank" rel="noopener">Cerfa n° 16233 ↗</a></div>
+    <div class="carte"><h3>Le formulaire mineur</h3><p class="petit">Demande de changement de prénom d'un enfant mineur, Cerfa n° 16234. Le consentement du mineur de plus de 13 ans est requis.</p><a class="btn doux" href="https://www.formulaires.service-public.gouv.fr/cerfas/16234" target="_blank" rel="noopener">Cerfa n° 16234 ↗</a></div>
+    <div class="carte"><h3>Le texte de loi</h3><p class="petit">Article 60 du code civil, version en vigueur, sur Légifrance.</p><a class="btn doux" href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000033460997/" target="_blank" rel="noopener">Légifrance — article 60 ↗</a></div>
+    <div class="carte"><h3>Le Défenseur des droits</h3><p class="petit">Décision-cadre du 17 juin 2025 sur le respect de l'identité de genre.</p><a class="btn doux" href="https://www.defenseurdesdroits.fr/droits-des-personnes-transgenres-la-defenseure-des-droits-publie-une-nouvelle-decision-cadre-891" target="_blank" rel="noopener">Lire la décision-cadre ↗</a></div>
+    <div class="carte"><h3>L'outil de saisine</h3><p class="petit">Saisir le Défenseur des droits en ligne pour une discrimination.</p><a class="btn doux" href="https://www.service-public.gouv.fr/particuliers/vosdroits/F19448" target="_blank" rel="noopener">Comment le saisir ↗</a></div>
+  </div>
+
+  <div class="carte rose">
+    <h3>Le titre exact à demander en mairie</h3>
+    <p class="petit">Si on te demande « c'est quoi comme document ? », tu peux répondre précisément. Clique pour copier.</p>
+    <button class="btn" onclick="copierTexte('Demande de changement de prénom, formulaire Cerfa n° 16233 (article 60 du code civil) — personne majeure')">Copier : « Demande de changement de prénom (Cerfa n° 16233) »</button>
+    <button class="btn doux" onclick="copierTexte('Copie intégrale de l acte de naissance, à jour, datant de moins de trois mois')">Copier : « Copie intégrale de l'acte de naissance de moins de 3 mois »</button>
+    <button class="btn doux" onclick="copierTexte('Loi n° 2016-1547 du 18 novembre 2016 de modernisation de la justice du XXIe siècle, articles 56 à 62 ?'.replace(' ?',''))">Copier la référence de la loi du 18 novembre 2016</button>
+    <p class="tres-petit">La demande de changement de prénom relève du code civil, article 60, depuis la loi n° 2016-1547 du 18 novembre 2016. En cas de doute sur un formulaire, la référence qui compte est le numéro du Cerfa.</p>
+  </div>
+</section>
+
+<section class="section" id="sec-assos" data-cat="assos">
+  <div class="titre"><h2 data-en="Directory of French associations" data-es="Directorio de asociaciones francesas">Annuaire des associations</h2></div>
+  <p class="intro">Un point de départ, pas une liste exhaustive : des associations françaises qui soutiennent les personnes trans, leurs proches et les personnes en questionnement. Les coordonnées peuvent changer : vérifie toujours sur le site de l'association avant de te déplacer. Aucun horaire, aucune permanence et aucun professionnel ne sont inventés ici.</p>
+
+  <div class="carte">
+    <label class="champ" for="assoRecherche">Chercher par ville, nom ou besoin</label>
+    <input type="text" id="assoRecherche" placeholder="Ex. : Lyon, écoute, jeunesse, santé…" oninput="rendreAssos()">
+    <div class="puces" id="assoCats"></div>
+    <div class="ligne">
+      <button class="btn doux auto" onclick="trierParDistance()">Trier par distance (géolocalisation)</button>
+      <button class="btn clair auto" onclick="afficherFavoris()">Mes favoris</button>
+      <button class="btn clair auto" onclick="document.getElementById('listeAssos').scrollIntoView({behavior:'smooth'})">Voir la liste</button>
+    </div>
+    <p class="tres-petit">Le tri par distance utilise la position de ton appareil, uniquement dans ton navigateur. Rien n'est envoyé.</p>
+  </div>
+
+  <div class="carte" id="carteZone">
+    <h3 style="margin-top:0">Carte</h3>
+    <svg id="carteSvg" viewBox="0 0 600 620" role="img" aria-label="Carte schématique de France avec les associations"></svg>
+    <p class="tres-petit">Carte schématique : chaque point est cliquable et ouvre la fiche de l'association.</p>
+  </div>
+
+  <p class="petit" id="nbAssos"></p>
+  <div id="listeAssos"></div>
+  <div class="carte or">
+    <h3>Une association manque, ou une coordonnée a changé ?</h3>
+    <p class="petit">Cette application n'a pas de serveur, donc elle ne se met pas à jour toute seule. Note ici les corrections que tu as vérifiées sur le site officiel de la structure, puis transmets-les à la personne qui gère l'application.</p>
+    <div class="ligne"><input type="text" id="corrAsso" placeholder="Ex. : l'association X a déménagé au …"><button class="btn doux auto" onclick="ajouterCorrection()">Noter</button></div>
+    <div id="listeCorrections"></div>
+  </div>
+</section>
+
+<section class="section" id="sec-lois" data-cat="lois">
+  <div class="titre"><h2 data-en="Laws and rights" data-es="Leyes y derechos">Lois, droits et recours</h2></div>
+  <p class="intro">Rappel non exhaustif des protections françaises contre la transphobie. Les peines indiquées sont celles encourues ; c'est le juge qui décide. Chaque carte renvoie au texte.</p>
+
+  <div class="grille">
+    <div class="carte"><span class="badge">Discrimination</span><h3>Refuser un service, embaucher ou licencier en raison de l'identité de genre</h3><p class="petit">L'article 225-1 du code pénal classe l'identité de genre parmi les critères de discrimination interdits. L'article 225-2 punit ces discriminations de 3 ans d'emprisonnement et 45 000 € d'amende.</p><a class="btn doux petit" href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000033460997/" target="_blank" rel="noopener">Texte sur Légifrance ↗</a></div>
+    <div class="carte"><span class="badge">Circonstance aggravante</span><h3>Un délit commis à cause de l'identité de genre est plus lourdement puni</h3><p class="petit">L'article 132-77 du code pénal prévoit que la motivation liée à l'orientation sexuelle ou à l'identité de genre de la victime aggrave la peine encourue.</p><a class="btn doux petit" href="https://www.dilcrah.gouv.fr" target="_blank" rel="noopener">DILCRAH — typologie des délits ↗</a></div>
+    <div class="carte"><span class="badge">Injure</span><h3>Injure ou diffamation à caractère discriminatoire</h3><p class="petit">Injure ou diffamation non publique : 1 500 € d'amende. Publique : 1 an d'emprisonnement et 45 000 € d'amende (loi du 29 juillet 1881, articles 32 et 33 ; articles R.621-1 et suivants du code pénal).</p></div>
+    <div class="carte"><span class="badge">Harcèlement</span><h3>Mégenrer à répétition, harceler au travail ou en ligne</h3><p class="petit">Le harcèlement moral (art. 222-33-2 du code pénal) et le harcèlement sur autrui (art. 222-33-2-2) sont punis ; le harcèlement scolaire (art. 222-33-2-3) l'est de 3 ans et 45 000 €. Le Défenseur des droits a reconnu que mégenrer délibérément une personne trans au travail caractérise un harcèlement (décisions MLD-2012-22 et MLD-2015-228).</p></div>
+    <div class="carte"><span class="badge">Thérapies de conversion</span><h3>Les pratiques visant à modifier l'identité de genre sont interdites</h3><p class="petit">Art. 225-4-13 du code pénal, issu de la loi du 2 août 2021 et modifié par la loi du 10 mai 2024 : 2 ans d'emprisonnement et 30 000 € d'amende, 3 ans et 45 000 € dans plusieurs circonstances (mineur, ascendant, vulnérabilité, plusieurs auteurs, en ligne…).</p><a class="btn doux petit" href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049531905" target="_blank" rel="noopener">Article 225-4-13 ↗</a></div>
+    <div class="carte"><span class="badge">Outing</span><h3>Révéler son identité de genre sans accord</h3><p class="petit">Difficile à faire reconnaître comme une infraction autonome : porte plainte en joignant les captures, la date, l'identité des auteurs si tu la connais, et demande une association.</p></div>
+  </div>
+
+  <div class="carte rose">
+    <h3>Victime ou témoin : comment agir ?</h3>
+    <ol class="propre">
+      <li><strong>Se mettre en sécurité</strong> d'abord. En cas d'urgence ou de danger immédiat, appelle le 17 (police/gendarmerie) ou le 112.</li>
+      <li><strong>Prendre des notes tout de suite</strong> : date, heure, lieu, mots exacts, personnes présentes. Fais-le dans le journal de preuves ci-dessous.</li>
+      <li><strong>Conserver les preuves</strong> : captures d'écran, messages, courriels, photos, témoignages. Ne modifie rien.</li>
+      <li><strong>En parler à une association</strong> : SOS homophobie au 01 48 06 42 41 (horaires variables, voir leur site), ou une association de l'annuaire.</li>
+      <li><strong>Signaler en ligne</strong> pour les contenus sur les réseaux, et signaler à la plateforme ; garde la preuve de ton signalement.</li>
+      <li><strong>Déposer plainte gratuitement</strong> dans n'importe quel commissariat ou brigade ; si on refuse, demande à écrire au procureur. Pour une discrimination, saisis aussi le Défenseur des droits (3928 ou en ligne).</li>
+    </ol>
+    <div class="ligne">
+      <a class="btn auto" href="https://www.service-public.gouv.fr/particuliers/vosdroits/F1435" target="_blank" rel="noopener">Service-Public.fr — porter plainte ↗</a>
+      <a class="btn clair auto" href="https://www.sos-homophobie.org/ligne-ecoute" target="_blank" rel="noopener">SOS homophobie ↗</a>
+      <a class="btn clair auto" href="https://www.defenseurdesdroits.fr" target="_blank" rel="noopener">Défenseur des droits ↗</a>
+    </div>
+  </div>
+
+  <div class="carte">
+    <h3>Journal de preuves</h3>
+    <p class="petit">Il reste dans ton navigateur. Il t'aide à te souvenir et à écrire une plainte précise.</p>
+    <div class="ligne">
+      <input type="text" id="preuveDate" type="datetime-local" aria-label="Date et heure">
+      <input type="text" id="preuveLieu" placeholder="Lieu">
+    </div>
+    <label class="champ" for="preuveFaits">Les faits, les mots exacts</label>
+    <textarea id="preuveFaits" style="min-height:80px"></textarea>
+    <div class="ligne">
+      <input type="text" id="preuveTemoins" placeholder="Témoins (noms ou « aucun »)">
+      <input type="text" id="preuvePreuves" placeholder="Preuves : captures, messages…">
+      <button class="btn auto" onclick="ajouterPreuve()">Ajouter au journal</button>
+    </div>
+    <div id="listePreuves"></div>
+    <div class="ligne"><button class="btn clair auto" onclick="exporterPreuves()">Exporter (.txt)</button><button class="btn clair auto" onclick="telechargerPreuvesTxt()">Télécharger pour la plainte</button></div>
+  </div>
+
+  <div class="carte">
+    <h3>Modèles de plainte</h3>
+    <div class="ligne">
+      <select id="plainteType" aria-label="Type de plainte">
+        <option value="simple">Plainte simple (main courante détaillée)</option>
+        <option value="procureur">Lettre au procureur de la République</option>
+        <option value="defenseur">Saisine du Défenseur des droits (discrimination)</option>
+        <option value="signalement">Signalement d'un contenu en ligne</option>
+      </select>
+      <button class="btn doux auto" onclick="genererPlainte()">Générer le modèle</button>
+    </div>
+    <textarea id="plainteSortie" style="min-height:240px"></textarea>
+    <div class="ligne"><button class="btn doux auto" onclick="copierTexte(document.getElementById('plainteSortie').value)">Copier</button><button class="btn clair auto" onclick="telechargerTexte('plainte.txt', document.getElementById('plainteSortie').value)">Télécharger (.txt)</button></div>
+  </div>
+
+  <div class="carte vert">
+    <h3>Confidentialité sur Facebook</h3>
+    <ul class="propre">
+      <li>Ton nom, ton prénom et ta photo peuvent être retrouvés par recherche : contrôle qui peut te chercher dans les paramètres de confidentialité.</li>
+      <li>Vérifie qui voit tes publications, ta liste d'amis et les messages ; retire des informations de ton profil public (ville, employeur, école).</li>
+      <li>Un groupe « privé » reste visible par ses membres et par Facebook : ne poste que ce que tu accepterais de voir sortir.</li>
+      <li>Les captures d'écran existent : n'écris jamais dans un groupe ce qui pourrait t'identifier si c'était montré ailleurs.</li>
+      <li>Sur une publication, tu peux « Afficher moins » ou retirer des amis ; pour les messages, une conversation ne disparaît jamais de l'appareil de l'autre personne.</li>
+    </ul>
+    <div class="ligne">
+      <a class="btn auto" href="https://www.facebook.com/privacy/center/" target="_blank" rel="noopener">Centre de confidentialité Facebook ↗</a>
+      <a class="btn clair auto" href="https://www.facebook.com/settings?tab=privacy" target="_blank" rel="noopener">Paramètres de confidentialité ↗</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="sec-sante" data-cat="sante">
+  <div class="titre"><h2 data-en="Health, youth, families" data-es="Salud, jóvenes, familias">Santé, jeunes, familles</h2></div>
+  <p class="intro">Prendre soin de soi, demander de l'aide, accompagner un enfant ou un proche.</p>
+
+  <div class="grille">
+    <div class="carte"><h3>Santé en général</h3><p class="petit">Comprendre ses droits, trouver un·e professionnel·le, parler de sa santé sexuelle.</p><a class="btn doux petit" href="https://www.ameli.fr" target="_blank" rel="noopener">Ameli.fr ↗</a><a class="btn clair petit" href="https://www.service-public.gouv.fr" target="_blank" rel="noopener">Service-Public.fr ↗</a></div>
+    <div class="carte"><h3>Parcours médical trans</h3><p class="petit">Un réseau de santé trans francilien, avec des ressources et des professionnels.</p><a class="btn doux petit" href="https://espacesantetrans.fr" target="_blank" rel="noopener">Espace Santé Trans ↗</a></div>
+    <div class="carte rose"><h3>Ressources en région</h3><p class="petit">Espace Santé Trans publie une liste d'associations et de réseaux trans par région, dont le réseau de santé trans ReST en Bretagne.</p><a class="btn doux petit" href="https://espacesantetrans.fr/ressources/associations/" target="_blank" rel="noopener">Liste par région ↗</a></div>
+    <div class="carte"><h3>En cas de détresse</h3><p class="petit">Le 3114, numéro national de prévention du suicide, répond 24 h/24 et 7 j/7, gratuitement, par des soignants.</p><a class="btn doux petit" href="https://3114.fr" target="_blank" rel="noopener">3114.fr ↗</a></div>
+    <div class="carte"><h3>Jeunes : écoute et information</h3><p class="petit">Fil Santé Jeunes au 0 800 235 236 (anonyme et gratuit). Ligne Azur au 0 810 20 30 40, 7 j/7 de 8 h à 23 h (questions LGBT). Le Refuge héberge et écoute les 18-25 ans.</p><a class="btn doux petit" href="https://www.filsantejeunes.com" target="_blank" rel="noopener">Fil Santé Jeunes ↗</a><a class="btn clair petit" href="https://www.ligneazur.org" target="_blank" rel="noopener">Ligne Azur ↗</a></div>
+    <div class="carte"><h3>Jeunes rejeté·es par leur famille</h3><p class="petit">La Fondation Le Refuge : ligne d'écoute 09 39 03 63 03, par appel ou SMS, 7 j/7 de 8 h à minuit.</p><a class="btn doux petit" href="https://le-refuge.org" target="_blank" rel="noopener">le-refuge.org ↗</a></div>
+    <div class="carte"><h3>Parents et proches</h3><p class="petit">L'association Contact parle des familles et des proches LGBT : écoute, groupes, rendez-vous.</p><a class="btn doux petit" href="https://www.asso-contact.org" target="_blank" rel="noopener">asso-contact.org ↗</a></div>
+    <div class="carte"><h3>Harcèlement scolaire</h3><p class="petit">3018, numéro gratuit et anonyme, 7 j/7 de 9 h à 23 h, ou récit en ligne.</p><a class="btn doux petit" href="https://e-enfance.org" target="_blank" rel="noopener">e-enfance.org ↗</a></div>
+  </div>
+
+  <details><summary>École et études : mes droits</summary>
+    <p class="petit">Le Défenseur des droits a rappelé qu'un établissement doit respecter la civilité et le prénom demandés par un·e élève : traiter deux élèves différemment au motif de leur identité de genre est discriminatoire. En cas de difficulté, écris d'abord à l'équipe de direction, puis à la direction académique (DASEN), en gardant des copies, et envisage une saisine du Défenseur des droits.</p>
+    <a class="btn doux petit" href="https://www.education.gouv.fr/non-au-harcelement" target="_blank" rel="noopener">Ministère — Non au harcèlement ↗</a>
+  </details>
+
+  <details><summary>Coming out : préparer, se protéger</summary>
+    <p class="petit">Il n'y a pas de bonne façon unique. Avant de le dire à quelqu'un, demande-toi : est-ce que cette personne te respecte déjà ? De quoi ai-je besoin à cette heure-là ? Est-ce que je pourrais être en sécurité si la réponse était mauvaise ? Pour les parents d'un·e enfant mineur·e, des associations proposent d'être présent·e·s à la conversation. Tu n'as aucune obligation de faire un « coming out » officiel.</p>
+  </details>
+
+  <details><summary>Familles et parents : accompagner son enfant</summary>
+    <p class="petit">Écouter, ne pas juger, garder le lien. Les parents peuvent trouver de l'aide auprès de Contact : groupes de parents, écoute. Éviter les décisions médicales prématurées n'est pas incompatible avec le fait de croire son enfant et de l'appeler par son prénom.</p>
+  </details>
+</section>
+
+<section class="section" id="sec-vie" data-cat="vie">
+  <div class="titre"><h2 data-en="Everyday life" data-es="Vida cotidiana">Vie quotidienne</h2></div>
+
+  <div class="grille">
+    <div class="carte"><h3>Emploi</h3><p class="petit">Discrimination et harcèlement au travail : le Défenseur des droits et le conseil de prud'hommes. Sur les supports administratifs, le prénom d'usage doit être respecté même sans changement d'état civil.</p><a class="btn doux petit" href="https://www.defenseurdesdroits.fr" target="_blank" rel="noopener">Défenseur des droits ↗</a></div>
+    <div class="carte"><h3>Logement</h3><p class="petit">Un refus de location en raison de l'identité de genre est une discrimination. Conserve les échanges par écrit, demande des explications écrites.</p><a class="btn doux petit" href="https://www.service-public.gouv.fr/particuliers/vosdroits/F19448" target="_blank" rel="noopener">Que faire en cas de discrimination ↗</a></div>
+    <div class="carte"><h3>Sport et vestiaires</h3><p class="petit">Le Défenseur des droits a considéré qu'un refus d'accès à un vestiaire peut relever d'un harcèlement discriminatoire. Parle à ta fédération ou à un club inclusif.</p><a class="btn doux petit" href="https://www.defenseurdesdroits.fr/droits-des-personnes-transgenres-la-defenseure-des-droits-publie-une-nouvelle-decision-cadre-891" target="_blank" rel="noopener">Décision-cadre 2025 ↗</a></div>
+    <div class="carte"><h3>Voyages et documents</h3><p class="petit">Quel nom figure sur ton passeport compte pour les contrôles : si tes documents ne sont pas à jour, anticipe les explications et emporte une copie de ta procédure (récépissé, décision).</p><a class="btn doux petit" href="https://www.service-public.gouv.fr/particuliers/vosdroits/F885" target="_blank" rel="noopener">Changement de prénom et documents ↗</a></div>
+    <div class="carte"><h3>Administrations et banques</h3><p class="petit">Demande le prénom d'usage et la civilité par courrier (modèle dans Démarches), et saisis le Défenseur des droits si on refuse.</p><button class="btn doux petit" onclick="aller('admin')">Ouvrir le générateur de lettres</button></div>
+  </div>
+
+  <div class="carte rose">
+    <h3>Recommandations culturelles</h3>
+    <p class="petit">Quelques œuvres autour des identités trans, à piocher librement. Vérifie la disponibilité dans ton pays.</p>
+    <ul class="propre">
+      <li><a href="https://fr.wikipedia.org/wiki/Orlando_(roman)" target="_blank" rel="noopener"><strong>Orlando</strong></a>, Virginia Woolf (1928) — un roman libre, drôle et intemporel sur le changement de sexe.</li>
+      <li><a href="https://fr.wikipedia.org/wiki/Middlesex_(roman)" target="_blank" rel="noopener"><strong>Middlesex</strong></a>, Jeffrey Eugenides (2002) — une grande fresque familiale autour d'une personne intersexe.</li>
+      <li><a href="https://fr.wikipedia.org/wiki/Tomboy_(film)" target="_blank" rel="noopener"><strong>Tomboy</strong></a>, Céline Sciamma (2011) — l'enfance, le genre, la liberté.</li>
+      <li><a href="https://fr.wikipedia.org/wiki/Pose_(s%C3%A9rie_t%C3%A9l%C3%A9vis%C3%A9e)" target="_blank" rel="noopener"><strong>Pose</strong></a>, Ryan Murphy (2018-2021) — la scène ballroom, l'entraide et la famille choisie.</li>
+      <li><a href="https://fr.wikipedia.org/wiki/Paris_Is_Burning" target="_blank" rel="noopener"><strong>Paris Is Burning</strong></a>, Jennie Livingston (1990) — documentaire majeur sur le ballroom.</li>
+    </ul>
+  </div>
+
+  <button class="btn clair" onclick="window.scrollTo({top:0,behavior:'smooth'})">Remonter en haut</button>
+</section>
+
+<section class="section" id="sec-pro" data-cat="pro">
+  <div class="titre"><h2 data-en="Pro inclusion space" data-es="Espacio pro inclusión">Espace pro inclusion</h2><span class="badge or">En construction</span></div>
+  <div class="bientot">🚧 En construction — Bientôt disponible. Les offres entreprise ne sont pas actives pour le moment : aucune souscription, aucun paiement possible. Tu peux seulement manifester ton intérêt, sans engagement.</div>
+  <p class="intro">Un outil supplémentaire pour les entreprises qui ont déjà un service inclusion, diversité ou RSE. Rien ne remplace ce que vous faites déjà : ce sont des outils concrets, pensés depuis la communauté.</p>
+
+  <div class="carte">
+    <h3>Ce que comprend l'espace</h3>
+    <ul class="propre">
+      <li><strong>Sensibilisation des équipes et des managers</strong> : ateliers, vocabulaire, situations concrètes.</li>
+      <li><strong>Accompagnement d'un·e salarié·e en transition</strong> : gérer la période, les aménagements, la confidentialité.</li>
+      <li><strong>Checklists et modèles</strong> : courriers, procédures internes, questions fréquentes.</li>
+      <li><strong>Audit RH et recrutement</strong>, charte d'inclusion.</li>
+      <li><strong>Partenariat avec la communauté</strong> : donner une place aux associations et aux personnes concernées.</li>
+    </ul>
+  </div>
+
+  <div class="carte rose">
+    <h3>Tarifs TTC (offres indicatives, non actives)</h3>
+    <div class="tarif"><span>Outil Essentiel</span><b>690 € TTC / an</b></div>
+    <div class="tarif"><span>Accompagnement</span><b>1 790 € TTC / an</b></div>
+    <div class="tarif"><span>Partenaire</span><b>4 690 € TTC / an</b></div>
+    <div class="tarif"><span>Atelier 1 h</span><b>590 € TTC</b></div>
+    <div class="tarif"><span>Demi-journée</span><b>950 € TTC</b></div>
+    <div class="tarif"><span>Journée complète</span><b>1 550 € TTC</b></div>
+    <div class="tarif"><span>Audit inclusion</span><b>à partir de 2 990 € TTC</b></div>
+    <p class="tres-petit">Ces montants sont ceux prévus pour le futur service. Aucune commande n'est enregistrée, aucun paiement n'est demandé, aucune facture n'est émise.</p>
+  </div>
+
+  <div class="carte">
+    <h3>Manifester un intérêt (sans engagement)</h3>
+    <label class="champ" for="proEntreprise">Entreprise ou organisation</label>
+    <input type="text" id="proEntreprise" placeholder="Nom de l'organisation">
+    <label class="champ" for="proBesoin">Ce qui vous intéresse</label>
+    <input type="text" id="proBesoin" placeholder="Ex. : sensibiliser les managers, audit du recrutement">
+    <label class="champ" for="proContact">Un contact (facultatif)</label>
+    <input type="text" id="proContact" placeholder="Courriel ou nom">
+    <div class="ligne"><button class="btn auto" onclick="interetPro()">Préparer ma manifestation d'intérêt</button></div>
+    <p class="tres-petit">Rien n'est envoyé à un serveur. Le texte est préparé ici, à toi de le transmettre par le canal de ton choix.</p>
+    <textarea id="proSortie" style="min-height:120px;margin-top:8px"></textarea>
+  </div>
+
+  <div class="carte vert">
+    <h3>Passeport inclusion, contrôlé par le salarié</h3>
+    <p class="petit">La personne crée sa fiche, obtient un numéro personnel généré sur son appareil et conservé d'une entreprise à l'autre, choisit ce qu'elle partage, et transmet sa fiche seulement si elle le souhaite. Elle peut la révoquer ou l'effacer. Il n'existe aucune liste d'entreprise des personnes trans, aucune fiche remplie par l'employeur, aucune base centrale.</p>
+    <div class="ligne">
+      <input type="text" id="ppNom" placeholder="Prénom ou pseudonyme">
+      <input type="text" id="ppPronoms" placeholder="Pronoms (ex. : elle/la)">
+    </div>
+    <div class="ligne">
+      <input type="text" id="ppBesoin" placeholder="Aménagement souhaité (ex. : prénom d'usage dans l'annuaire)">
+    </div>
+    <div class="choix" id="ppChamps">
+      <button class="actif" data-c="prénom" onclick="this.classList.toggle('actif')">Prénom</button>
+      <button class="actif" data-c="pronoms" onclick="this.classList.toggle('actif')">Pronoms</button>
+      <button data-c="aménagement" onclick="this.classList.toggle('actif')">Aménagement</button>
+      <button data-c="numéro" onclick="this.classList.toggle('actif')">Numéro du passeport</button>
+    </div>
+    <div class="ligne" style="margin-top:8px"><button class="btn auto" onclick="creerPasseport()">Créer ou mettre à jour mon passeport</button><button class="btn clair auto" onclick="revoquerPasseport()">Révoquer et effacer</button></div>
+    <div id="ppZone"></div>
+  </div>
+</section>
+
+<section class="section" id="sec-lexique" data-cat="lexique">
+  <div class="titre"><h2 data-en="Glossary and FAQ" data-es="Glosario y preguntas frecuentes">Lexique et FAQ</h2></div>
+  <div class="grille">
+    <div class="carte"><h3>Transgenre</h3><p class="petit">Dont l'identité de genre ne correspond pas au sexe qui lui a été assigné à la naissance. On dit aussi « personne trans ».</p></div>
+    <div class="carte"><h3>Cisgenre</h3><p class="petit">Dont l'identité de genre correspond au sexe assigné à la naissance.</p></div>
+    <div class="carte"><h3>Non binaire</h3><p class="petit">Personne dont l'identité de genre ne se reconnaît pas entièrement dans « homme » ou « femme ».</p></div>
+    <div class="carte"><h3>Deadname</h3><p class="petit">L'ancien prénom d'une personne trans, celui qu'elle ne veut plus entendre. Le prononcer ou l'écrire, c'est du mégenrage.</p></div>
+    <div class="carte"><h3>Mégenrer</h3><p class="petit">Utiliser le mauvais prénom ou les mauvais pronoms pour une personne. La répétition, surtout délibérée, peut être un harcèlement.</p></div>
+    <div class="carte"><h3>Outing</h3><p class="petit">Révéler l'identité trans d'une personne sans son accord. Ce n'est jamais un détail.</p></div>
+    <div class="carte"><h3>Dysphorie de genre</h3><p class="petit">Détresse liée à l'inadéquation entre son identité et son corps ou sa vie sociale. Ce n'est pas une maladie à « guérir » par la contrainte.</p></div>
+    <div class="carte"><h3>Transition sociale</h3><p class="petit">Changer de prénom, de pronoms, de vêtements, d'apparence dans la vie quotidienne, sans forcément de traitement médical.</p></div>
+    <div class="carte"><h3>Passing</h3><p class="petit">Le fait d'être perçu·e comme cisgenre dans la rue. Ni un objectif obligatoire, ni une obligation.</p></div>
+    <div class="carte"><h3>THS</h3><p class="petit">Traitement hormonal substitutif, parfois appelé « hormone-thérapie ». Il est prescrit et suivi par un professionnel de santé.</p></div>
+    <div class="carte"><h3>Binder</h3><p class="petit">Vêtement qui comprime la poitrine. À porter avec modération et en demandant conseil si besoin.</p></div>
+    <div class="carte"><h3>Allié·e</h3><p class="petit">Personne qui soutient les personnes trans sans en faire partie, et sans parler à leur place.</p></div>
+  </div>
+
+  <div class="carte">
+    <h3>Questions fréquentes</h3>
+    <details><summary>Mes données sont-elles en sécurité ?</summary><p class="petit">Elles restent dans le stockage local de ce navigateur, sur ton appareil. Il n'y a aucune base centrale, aucun compte, aucun envoi automatique. En revanche, le code de verrouillage est un écran, pas un chiffrement : une personne qui sait lire les données du navigateur peut les voir. Utilise le verrouillage du téléphone et efface l'application si tu changes d'appareil.</p></details>
+    <details><summary>Que se passe-t-il si je vide les données du navigateur ?</summary><p class="petit">Le profil et son contenu sont effacés de cet appareil. Pense à exporter une sauvegarde avant.</p></details>
+    <details><summary>Puis-je utiliser l'application sans créer de profil ?</summary><p class="petit">Oui pour lire. Le journal, les listes et les réglages personnels ont besoin d'un profil local.</p></details>
+    <details><summary>Faut-il un traitement médical pour changer de prénom ?</summary><p class="petit">Non. Depuis 2016, le changement de prénom est une démarche d'état civil, sans condition médicale. Pour la mention de sexe à l'état civil, c'est le tribunal judiciaire qui décide.</p></details>
+    <details><summary>Puis-je partager mon journal sur Facebook ?</summary><p class="petit">Seulement si tu le veux. L'application ne publie rien automatiquement ; elle peut préparer une carte d'humeur ou un texte, que tu copies toi-même.</p></details>
+    <details><summary>L'annuaire est-il complet et à jour ?</summary><p class="petit">Non : il n'est pas exhaustif et les coordonnées évoluent. Vérifie toujours sur le site officiel de l'association.</p></details>
+    <details><summary>L'espace pro est-il disponible ?</summary><p class="petit">Non, il est en construction : affichage seulement, aucune souscription ni paiement pour le moment.</p></details>
+  </div>
+</section>
+</main>
+
+<div class="modal" id="modalComptes" role="dialog" aria-modal="true" aria-labelledby="titreComptes">
+  <div class="boite">
+    <button class="fermer" onclick="fermerModal('modalComptes')" aria-label="Fermer">×</button>
+    <h2 id="titreComptes">Mon profil</h2>
+    <p class="petit">Chaque profil est isolé des autres et reste sur cet appareil.</p>
+    <div id="listeProfils"></div>
+    <hr>
+    <h3>Créer un nouveau profil</h3>
+    <div class="ligne">
+      <input type="text" id="npPrenom" placeholder="Prénom">
+      <input type="text" id="npPseudo" placeholder="Pseudo (facultatif)">
+    </div>
+    <div class="ligne">
+      <input type="text" id="npPronoms" placeholder="Pronoms (ex. : elle/la)">
+      <input type="text" id="npVille" placeholder="Ville (facultatif)">
+    </div>
+    <label class="champ" for="npAvatar">Avatar</label>
+    <select id="npAvatar"><option>🌱</option><option>🌙</option><option>🦋</option><option>🌻</option><option>🔥</option><option>🫧</option><option>🐚</option><option>⭐</option></select>
+    <label class="champ" for="npCouleur">Couleur du profil</label>
+    <select id="npCouleur"><option value="#7b3f7a">Prune</option><option value="#b0628f">Rose ancien</option><option value="#4f8a72">Vert sauge</option><option value="#c07a2e">Ocre</option><option value="#3e6b9e">Bleu doux</option></select>
+    <div class="ligne" style="margin-top:10px"><button class="btn auto" onclick="creerProfil()">Créer ce profil</button></div>
+  </div>
+</div>
+
+<div class="modal" id="modalReglages" role="dialog" aria-modal="true" aria-labelledby="titreReglages">
+  <div class="boite">
+    <button class="fermer" onclick="fermerModal('modalReglages')" aria-label="Fermer">×</button>
+    <h2 id="titreReglages">Sécurité et sauvegarde</h2>
+    <div id="reglagesZone"></div>
+  </div>
+</div>
+
+<div class="modal" id="modalTuto" role="dialog" aria-modal="true" aria-labelledby="titreTuto">
+  <div class="boite">
+    <button class="fermer" onclick="fermerModal('modalTuto')" aria-label="Fermer">×</button>
+    <h2 id="titreTuto">Guide en 12 étapes</h2>
+    <div id="tutoZone"></div>
+  </div>
+</div>
+
+<div class="modal" id="modalAide" role="dialog" aria-modal="true" aria-labelledby="titreAide">
+  <div class="boite">
+    <button class="fermer" onclick="fermerModal('modalAide')" aria-label="Fermer">×</button>
+    <h2 id="titreAide">Aide-mémoire</h2>
+    <p class="petit">Les numéros et réflexes essentiels, à retrouver en un geste.</p>
+    <div id="aideZone"></div>
+  </div>
+</div>
+
+<div id="verrou" role="dialog" aria-modal="true" aria-label="Écran de verrouillage">
+  <h2>Profil verrouillé</h2>
+  <p class="petit" style="color:#f3e0ef;max-width:320px">Entre ton code pour rouvrir ton espace.</p>
+  <input type="password" id="verrouCode" inputmode="numeric" maxlength="8" autocomplete="off" aria-label="Code de verrouillage">
+  <div class="erreur" id="verrouErreur"></div>
+  <div><button class="btn clair" onclick="tenterDeverrouillage()">Déverrouiller</button></div>
+  <p class="tres-petit" style="color:#e6cfe2;max-width:300px;margin-top:16px">Rappel honnête : ceci est un écran de verrouillage, pas un chiffrement. Les données restent lisibles par quelqu'un qui accède au stockage du navigateur.</p>
+  <button class="btn clair petit" style="margin-top:8px" onclick="verrouSecours()">Code oublié</button>
+</div>
+
+<script>
+/* ========== BASE ========== */
+const CATS = [
+ {id:'accueil', fr:'Accueil', en:'Home', es:'Inicio'},
+ {id:'besoins', fr:'De quoi as-tu besoin ?', en:'What do you need?', es:'¿Qué necesitas?'},
+ {id:'coeur', fr:'Mots doux', en:'Kind words', es:'Palabras amables'},
+ {id:'journal', fr:'Journal', en:'Journal', es:'Diario'},
+ {id:'entraide', fr:'Entraide', en:'Mutual aid', es:'Ayuda mutua'},
+ {id:'admin', fr:'Démarches', en:'Paperwork', es:'Trámites'},
+ {id:'docs', fr:'Documents', en:'Documents', es:'Documentos'},
+ {id:'assos', fr:'Associations', en:'Directory', es:'Asociaciones'},
+ {id:'lois', fr:'Lois & droits', en:'Laws & rights', es:'Leyes y derechos'},
+ {id:'sante', fr:'Santé & familles', en:'Health & family', es:'Salud y familia'},
+ {id:'vie', fr:'Vie quotidienne', en:'Everyday life', es:'Vida diaria'},
+ {id:'pro', fr:'Espace pro', en:'Pro space', es:'Espacio pro'},
+ {id:'lexique', fr:'Lexique & FAQ', en:'Glossary & FAQ', es:'Glosario y FAQ'}
+];
+const CLE_ETAT = 'amg_etat', CLE_PROFILS = 'amg_profils', CLE_COURANT = 'amg_courant';
+let etat = Object.assign({catsOff:{}, lang:'fr', discret:false}, S_get(CLE_ETAT, {}));
+let profils = S_get(CLE_PROFILS, []);
+let courant = localStorage.getItem(CLE_COURANT) || null;
+let P = null;           // données du profil courant
+let humeurChoisie = null;
+
+function S_get(k, d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } }
+function S_set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){ alert('Stockage impossible sur ce navigateur.'); } }
+function cleProfil(id){ return 'amg_p_' + id; }
+function profilMeta(id){ return profils.find(p => p.id === id) || null; }
+function chargerProfil(){ if(!courant){ P = null; return; } P = S_get(cleProfil(courant), null); if(!P) courant = null; }
+function sauverProfil(){ if(courant && P) S_set(cleProfil(courant), P); }
+function sauverEtat(){ S_set(CLE_ETAT, etat); }
+function nouveauProfil(){ return {journal:[], lettres:[], gratitude:[], objectifs:[], entraide:[], preuves:[], suiviAdmin:{}, corrections:[], passeport:null, code:null, autoLock:5, derniereSauvegarde:null}; }
+function echapper(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function $(id){ return document.getElementById(id); }
+
+/* ========== CATÉGORIES ========== */
+function construireCats(){
+  const nav = $('cats'); nav.innerHTML = '';
+  const lang = etat.lang || 'fr';
+  CATS.forEach(c => {
+    const b = document.createElement('button');
+    b.className = 'cat' + (etat.catsOff[c.id] ? ' off' : '');
+    b.dataset.id = c.id;
+    b.textContent = c[lang] || c.fr;
+    b.title = etat.catsOff[c.id] ? 'Catégorie éteinte — cliquer pour la réactiver' : 'Cliquer pour éteindre cette catégorie';
+    b.setAttribute('aria-pressed', etat.catsOff[c.id] ? 'false' : 'true');
+    b.onclick = () => basculerCat(c.id);
+    nav.appendChild(b);
+  });
+}
+function basculerCat(id){ etat.catsOff[id] = !etat.catsOff[id]; sauverEtat(); appliquerCats(); construireCats(); }
+function appliquerCats(){
+  let n = 0;
+  document.querySelectorAll('main .section').forEach(s => {
+    const on = !etat.catsOff[s.dataset.cat];
+    s.classList.toggle('on', on);
+    if(on) n++;
+  });
+  document.querySelectorAll('[data-ref]').forEach(el => { el.style.display = etat.catsOff[el.dataset.ref] ? 'none' : ''; });
+  $('compteur').textContent = n + ' / ' + CATS.length + ' sections affichées';
+  let vide = $('messageVide');
+  if(!vide){ vide = document.createElement('div'); vide.id = 'messageVide'; vide.className = 'carte rose centre'; vide.style.marginTop = '24px'; document.getElementById('main').appendChild(vide); }
+  vide.innerHTML = '<h3>Toutes les sections sont masquées</h3><p class="petit">Tes données sont intactes. Réactive une catégorie avec son bouton en haut de l\'écran, ou appuie sur « Tout afficher ».</p><button class="btn" onclick="toutAfficher()">Tout afficher</button>';
+  vide.style.display = n === 0 ? '' : 'none';
+}
+function toutAfficher(){ etat.catsOff = {}; sauverEtat(); appliquerCats(); construireCats(); }
+function toutMasquer(){ CATS.forEach(c => etat.catsOff[c.id] = true); sauverEtat(); appliquerCats(); construireCats(); window.scrollTo({top:0, behavior:'smooth'}); }
+function aller(id){
+  if(etat.catsOff[id]){ etat.catsOff[id] = false; sauverEtat(); appliquerCats(); construireCats(); }
+  const s = document.getElementById('sec-' + id);
+  if(s) setTimeout(() => s.scrollIntoView({behavior:'smooth', block:'start'}), 30);
+}
+
+/* ========== LANGUE ========== */
+function changerLangue(l){
+  etat.lang = l; sauverEtat();
+  document.documentElement.lang = l;
+  document.querySelectorAll('[data-en]').forEach(el => {
+    if(!el.dataset.fr) el.dataset.fr = el.textContent;
+    el.textContent = l === 'fr' ? el.dataset.fr : el.dataset[l];
+  });
+  construireCats();
+}
+
+/* ========== DISCRET / SORTIE ========== */
+function basculerDiscret(){
+  etat.discret = !etat.discret; sauverEtat();
+  document.body.classList.toggle('discret', etat.discret);
+  document.title = etat.discret ? 'Notes' : 'À Mon Genre';
+  $('btnDiscret').textContent = etat.discret ? 'Normal' : 'Discret';
+}
+function sortieRapide(){
+  try{ document.title = 'Météo'; }catch(e){}
+  location.replace('https://www.meteofrance.com/previsions-meteo-france/france');
+}
+
+/* ========== MOTS DOUX ========== */
+const MOTS = [
+ "Tu es là, et c'est déjà énorme.",
+ "Ce que tu traverses est dur, mais tu n'es pas seul·e.",
+ "Ton prénom est beau, parce qu'il est le tien.",
+ "Prendre ton temps est un droit, pas un retard.",
+ "Tu mérites d'être aimé·e sans avoir à te justifier.",
+ "Un pas aujourd'hui, même tout petit, compte.",
+ "Tu n'as rien à prouver à personne.",
+ "Se reposer, c'est aussi avancer.",
+ "Demander de l'aide, c'est du courage.",
+ "Ta voix compte, même quand elle tremble.",
+ "Il y a des gens qui t'attendent, sans te connaître encore.",
+ "Tu as le droit de dire non, de partir, de te protéger.",
+ "Ton corps, ton histoire, tes règles.",
+ "Un jour plus doux arrive, même s'il ne prévient pas.",
+ "Tu es bien plus que ta transition.",
+ "Respire. Tu es en vie, tu tiens, tu es là."
+];
+function motDoux(){
+  const m = MOTS[Math.floor(Math.random() * MOTS.length)];
+  ['motDouxTxt','motDouxTxt2'].forEach(id => { const e = $(id); if(e) e.textContent = '« ' + m + ' »'; });
+}
+function ajouterMotPerso(){
+  const i = $('motPerso'); const t = i.value.trim(); if(!t) return;
+  if(!P){ alert('Crée d\'abord un profil pour garder ton mot.'); return; }
+  P.gratitude.push({t:'Mot doux : ' + t, d: Date.now()}); sauverProfil(); i.value = ''; rendreMotsPersos();
+}
+function rendreMotsPersos(){
+  const z = $('motsPersos'); if(!P){ z.innerHTML = '<p class="tres-petit">Les mots que tu écris restent sur l\'appareil ; ils demandent un profil.</p>'; return; }
+  const ms = P.gratitude.filter(g => g.t.startsWith('Mot doux : '));
+  z.innerHTML = ms.length ? '<ul class="propre">' + ms.map(m => '<li>' + echapper(m.t.replace('Mot doux : ','')) + '</li>').join('') + '</ul>' : '';
+}
+
+/* ========== UTILITAIRES ========== */
+function copierTexte(t){
+  if(!t) return;
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(() => {}, () => copierSecours(t)); }
+  else copierSecours(t);
+}
+function copierSecours(t){
+  const ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+  try{ document.execCommand('copy'); }catch(e){ alert('Copie impossible : ' + t); }
+  document.body.removeChild(ta);
+}
+function telechargerTexte(nom, texte){
+  const b = new Blob([texte], {type:'text/plain;charset=utf-8'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = nom; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+function imprimerTexte(texte){
+  const w = window.open('', '_blank');
+  if(!w){ alert('Autorise les fenêtres surgissantes pour imprimer.'); return; }
+  w.document.write('<!DOCTYPE html><meta charset="utf-8"><title>À imprimer</title><style>body{font-family:Georgia,serif;line-height:1.6;max-width:700px;margin:30px auto;padding:0 20px;white-space:pre-wrap;font-size:15px}</style><div id="z"></div>');
+  w.document.getElementById('z').textContent = texte;
+  w.document.close(); w.focus(); setTimeout(() => w.print(), 300);
+}
+function ouvrirModal(id){ $(id).classList.add('ouvert'); }
+function fermerModal(id){ $(id).classList.remove('ouvert'); }
+
+/* ========== PROFILS ========== */
+function ouvrirComptes(){ rendreProfils(); ouvrirModal('modalComptes'); }
+function rendreProfils(){
+  const z = $('listeProfils');
+  if(!profils.length){ z.innerHTML = '<p class="petit">Aucun profil pour le moment. Tu peux lire l\'application sans profil ; il n\'en faut un que pour écrire dans le journal, garder des favoris ou un code.</p>'; return; }
+  z.innerHTML = profils.map(p =>
+    '<div class="asso"><div><h4>' + echapper(p.avatar || '🌱') + ' ' + echapper(p.prenom || 'Sans prénom') + (p.id === courant ? ' <span class="badge vert">actif</span>' : '') + '</h4>' +
+    '<p class="tres-petit">' + (p.pronoms ? echapper(p.pronoms) + ' · ' : '') + (p.ville ? echapper(p.ville) + ' · ' : '') + (p.code ? '🔒 code défini' : 'sans code') + (p.pseudo ? ' · @' + echapper(p.pseudo) : '') + '</p></div>' +
+    '<div><button class="btn doux petit" onclick="ouvrirProfil(\'' + p.id + '\')">Ouvrir</button><button class="btn clair petit" onclick="supprimerProfil(\'' + p.id + '\')">Supprimer</button></div></div>'
+  ).join('');
+}
+function creerProfil(){
+  const prenom = $('npPrenom').value.trim();
+  if(!prenom){ alert('Un prénom est nécessaire pour créer le profil.'); return; }
+  const id = 'p' + Date.now().toString(36) + Math.floor(Math.random()*999);
+  const meta = {id, prenom, pseudo:$('npPseudo').value.trim(), pronoms:$('npPronoms').value.trim(), ville:$('npVille').value.trim(), avatar:$('npAvatar').value, couleur:$('npCouleur').value, cree: Date.now()};
+  profils.push(meta); S_set(CLE_PROFILS, profils);
+  S_set(cleProfil(id), nouveauProfil());
+  $('npPrenom').value = ''; $('npPseudo').value = ''; $('npPronoms').value = ''; $('npVille').value = '';
+  activerProfil(id); fermerModal('modalComptes'); majEntete();
+  if(!S_get('amg_tuto_vu', false)) ouvrirTuto();
+}
+function activerProfil(id){
+  courant = id; localStorage.setItem(CLE_COURANT, id); chargerProfil(); sessionStorage.setItem('amg_deverrouille', id); rendreTout();
+}
+function ouvrirProfil(id){
+  const m = profilMeta(id); if(!m) return;
+  if(m.code){ courant = id; localStorage.setItem(CLE_COURANT, id); fermerModal('modalComptes'); $('verrou').classList.add('ouvert'); $('verrouCode').value=''; $('verrouCode').focus(); return; }
+  activerProfil(id); fermerModal('modalComptes'); majEntete();
+}
+function supprimerProfil(id){
+  if(!confirm('Supprimer ce profil et toutes ses données (journal, lettres, favoris) sur cet appareil ?')) return;
+  profils = profils.filter(p => p.id !== id); S_set(CLE_PROFILS, profils); localStorage.removeItem(cleProfil(id));
+  if(courant === id){ courant = null; localStorage.removeItem(CLE_COURANT); chargerProfil(); }
+  rendreProfils(); majEntete(); rendreTout();
+}
+function majEntete(){
+  const b = $('btnCompte'); const m = profilMeta(courant);
+  if(m){ b.textContent = (m.avatar || '🌱') + ' ' + (m.prenom || 'Mon profil'); document.documentElement.style.setProperty('--prune', m.couleur || '#7b3f7a'); }
+  else { b.textContent = 'Mon profil'; document.documentElement.style.setProperty('--prune', '#7b3f7a'); }
+}
+
+/* ========== VERROU ========== */
+function hacher(s){ let h = 2166136261; for(let i=0;i<s.length;i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(16); }
+function definirCode(code){
+  if(!/^\d{4,8}$/.test(code)){ alert('Le code doit contenir de 4 à 8 chiffres.'); return false; }
+  P.code = hacher('amg:' + code); sauverProfil(); return true;
+}
+function verifierCode(code){ return P && P.code && hacher('amg:' + code) === P.code; }
+function tenterDeverrouillage(){
+  const c = $('verrouCode').value.trim();
+  if(verifierCode(c)){ $('verrou').classList.remove('ouvert'); $('verrouErreur').textContent = ''; sessionStorage.setItem('amg_deverrouille', courant); chargerProfil(); rendreTout(); }
+  else { $('verrouErreur').textContent = 'Code incorrect. Réessaie.'; $('verrouCode').value = ''; }
+}
+function verrouSecours(){
+  if(confirm('Sans le code, il n\'existe aucun moyen de le retrouver : il n\'y a pas de serveur. Pour rentrer, tu peux effacer ce profil et repartir à zéro. Effacer maintenant ?')){
+    const meta = profilMeta(courant); if(meta && meta.code) delete meta.code;
+    if(meta) S_set(CLE_PROFILS, profils);
+    P = nouveauProfil(); sauverProfil(); $('verrou').classList.remove('ouvert'); rendreTout();
+  }
+}
+function verrouillerMaintenant(){ if(P && P.code){ $('verrou').classList.add('ouvert'); $('verrouCode').value = ''; $('verrouErreur').textContent=''; } else alert('Aucun code défini pour ce profil.'); }
+let minuteurVerrou = null;
+function armerVerrou(){
+  clearTimeout(minuteurVerrou);
+  if(!P || !P.code || !P.autoLock) return;
+  minuteurVerrou = setTimeout(verrouillerMaintenant, P.autoLock * 60000);
+}
+['click','keydown','mousemove','touchstart','scroll'].forEach(ev => window.addEventListener(ev, () => { if(P && P.code && !$('verrou').classList.contains('ouvert')) armerVerrou(); }, {passive:true}));
+
+/* ========== RÉGLAGES / SAUVEGARDE ========== */
+function joursDepuis(ms){ return Math.floor((Date.now() - ms) / 86400000); }
+function ouvrirReglages(){ rendreReglages(); ouvrirModal('modalReglages'); }
+function rendreReglages(){
+  const z = $('reglagesZone'); const m = profilMeta(courant);
+  if(!P || !m){
+    z.innerHTML = '<p class="petit">Aucun profil actif. Crée un profil dans « Mon profil » pour enregistrer un code, un journal ou des favoris.</p>' +
+      '<h3>Sécurité de l\'appareil</h3>' +
+      '<p class="petit">Mode discret : remplace le titre par « Notes » et neutralise les couleurs.</p>' +
+      '<div class="ligne"><label class="auto"><input type="checkbox" id="chkDiscret" onchange="basculerDiscret()" ' + (etat.discret ? 'checked' : '') + '> Activer le mode discret</label></div>' +
+      '<h3>Tout effacer</h3><p class="petit">Efface les profils et toutes les données de l\'application sur cet appareil.</p>' +
+      '<button class="btn" onclick="effacerTout()">Effacer toutes les données</button>' +
+      '<h3>Revoir le tutoriel</h3><button class="btn clair" onclick="fermerModal(\'modalReglages\'); ouvrirTuto();">Relancer le guide en 12 étapes</button>';
+    return;
+  }
+  let sauve = 'Jamais sauvegardé.';
+  let alerte = '';
+  if(P.derniereSauvegarde){ const j = joursDepuis(P.derniereSauvegarde); sauve = 'Dernière sauvegarde il y a ' + j + ' jour' + (j > 1 ? 's' : '') + ' (le ' + new Date(P.derniereSauvegarde).toLocaleDateString('fr-FR') + ').'; if(j > 30) alerte = '<p class="bientot">⚠︎ Ta dernière sauvegarde date de plus de 30 jours. Pense à exporter aujourd\'hui : si tu changes de téléphone ou vides le navigateur, sans fichier, tout est perdu.</p>'; }
+  z.innerHTML =
+    '<p class="petit"><strong>Profil :</strong> ' + echapper(m.prenom) + (m.pronoms ? ' · ' + echapper(m.pronoms) : '') + (m.ville ? ' · ' + echapper(m.ville) : '') + '</p>' +
+    '<h3>Code de verrouillage (facultatif)</h3>' +
+    '<p class="petit">' + (P.code ? 'Un code est défini pour ce profil.' : 'Aucun code défini.') + '</p>' +
+    '<div class="ligne"><input type="password" id="newCode" inputmode="numeric" maxlength="8" placeholder="4 à 8 chiffres" autocomplete="off"><button class="btn auto" onclick="definirCodeUI()">' + (P.code ? 'Changer' : 'Définir') + '</button>' + (P.code ? '<button class="btn clair auto" onclick="retirerCode()">Retirer</button>' : '') + '</div>' +
+    '<div class="carte or" style="margin:10px 0"><p class="petit" style="margin:0"><strong>À dire honnêtement :</strong> c\'est un écran de verrouillage, pas un chiffrement. Le code empêche quelqu\'un qui ouvre l\'application par hasard de lire ton journal ; il ne protège pas contre une personne qui sait lire les données du navigateur. Pour cela, utilise le verrouillage de ton téléphone.</p></div>' +
+    '<label class="champ" for="autoLockSel">Verrouillage automatique</label><select id="autoLockSel" onchange="changerAutoLock(this.value)">' +
+      ['5','10','30','0'].map(v => '<option value="' + v + '"' + (String(P.autoLock) === v ? ' selected' : '') + '>' + ({'5':'Après 5 minutes','10':'Après 10 minutes','30':'Après 30 minutes','0':'Jamais'}[v]) + '</option>').join('') + '</select>' +
+    '<div class="ligne" style="margin-top:8px"><button class="btn auto" onclick="verrouillerMaintenant()">Verrouiller maintenant</button></div>' +
+    '<h3>Sauvegarde et changement de téléphone</h3><p class="petit">' + sauve + '</p>' + alerte +
+    '<div class="ligne"><button class="btn auto" onclick="exporterSauvegarde()">Exporter ma sauvegarde</button><button class="btn clair auto" onclick="document.getElementById(\'fichierImport\').click()">Changer de téléphone : retrouver mon profil</button></div>' +
+    '<input type="file" id="fichierImport" accept=".json,application/json" style="display:none" onchange="importerSauvegarde(this)">' +
+    '<p class="tres-petit">Le fichier exporté contient tout ton profil (journal compris) en clair : à garder dans un endroit sûr, pas dans un dossier partagé.</p>' +
+    '<h3>Mode discret</h3><div class="ligne"><label class="auto"><input type="checkbox" id="chkDiscret" onchange="basculerDiscret(); rendreReglages();" ' + (etat.discret ? 'checked' : '') + '> Activer le mode discret</label></div>' +
+    '<h3>Effacement</h3>' +
+    '<div class="ligne"><button class="btn clair auto" onclick="effacerProfil()">Effacer ce profil et ses données</button><button class="btn auto" onclick="effacerTout()">Effacer toutes les données</button></div>' +
+    '<h3>Revoir le tutoriel</h3><button class="btn clair" onclick="fermerModal(\'modalReglages\'); ouvrirTuto();">Relancer le guide en 12 étapes</button>';
+}
+function definirCodeUI(){
+  const c = $('newCode').value.trim();
+  if(definirCode(c)){ alert('Code enregistré. Il sert uniquement à verrouiller l\'écran, pas à chiffrer.'); rendreReglages(); armerVerrou(); }
+}
+function retirerCode(){ if(P && P.code){ P.code = null; sauverProfil(); rendreReglages(); } }
+function changerAutoLock(v){ if(P){ P.autoLock = parseInt(v, 10); sauverProfil(); armerVerrou(); } }
+function exporterSauvegarde(){
+  if(!P || !courant) return;
+  const meta = profilMeta(courant) || {};
+  const paquet = {application:'À Mon Genre', version:1, date: new Date().toISOString(), profil: meta, donnees: P};
+  P.derniereSauvegarde = Date.now(); sauverProfil();
+  telechargerTexte('a-mon-genre-sauvegarde-' + (meta.prenom || 'profil') + '-' + new Date().toISOString().slice(0,10) + '.json', JSON.stringify(paquet, null, 2));
+  rendreReglages();
+}
+function importerSauvegarde(input){
+  const f = input.files && input.files[0]; if(!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try{
+      const paquet = JSON.parse(r.result);
+      if(paquet.application !== 'À Mon Genre' || !paquet.donnees) throw new Error('fichier');
+      if(!confirm('Importer la sauvegarde de « ' + (paquet.profil && paquet.profil.prenom ? paquet.profil.prenom : 'profil') + ' » sur cet appareil ? Elle sera ajoutée comme profil séparé.')) return;
+      const id = 'p' + Date.now().toString(36) + Math.floor(Math.random()*999);
+      const meta = Object.assign({id, prenom:'Profil importé', avatar:'🌱', couleur:'#7b3f7a'}, paquet.profil || {}); meta.id = id;
+      profils.push(meta); S_set(CLE_PROFILS, profils);
+      S_set(cleProfil(id), Object.assign(nouveauProfil(), paquet.donnees));
+      activerProfil(id); majEntete(); fermerModal('modalReglages'); alert('Sauvegarde importée. Tu es connecté·e à ce profil.');
+    }catch(e){ alert('Ce fichier n\'est pas une sauvegarde lisible d\'À Mon Genre.'); }
+  };
+  r.readAsText(f); input.value = '';
+}
+function effacerProfil(){
+  if(!courant) return;
+  if(!confirm('Effacer définitivement ce profil et son contenu (journal, lettres, favoris) ? Cette action est irréversible.')) return;
+  const id = courant; profils = profils.filter(p => p.id !== id); S_set(CLE_PROFILS, profils);
+  localStorage.removeItem(cleProfil(id)); courant = null; localStorage.removeItem(CLE_COURANT); sessionStorage.removeItem('amg_deverrouille');
+  chargerProfil(); fermerModal('modalReglages'); majEntete(); rendreTout();
+}
+function effacerTout(){
+  if(!confirm('Effacer TOUTES les données de l\'application sur cet appareil (tous les profils, journaux, réglages) ?')) return;
+  if(!confirm('Dernière confirmation : tout sera perdu et ne pourra pas être récupéré sans sauvegarde.')) return;
+  try{ localStorage.clear(); sessionStorage.clear(); }catch(e){}
+  location.reload();
+}
+
+/* ========== TUTORIEL 12 ÉTAPES ========== */
+const ETAPES_TUTO = [
+ {t:'Bienvenue', x:'À Mon Genre est un espace communautaire et d\'entraide. Un espace créé par une femme trans, pour la communauté. Tout ce que tu fais reste sur cet appareil : il n\'y a ni compte, ni serveur, ni base de données centrale.'},
+ {t:'Ta barre de catégories', x:'En haut, les boutons de catégorie. Clique sur l\'un d\'eux pour éteindre complètement une section : son titre, son contenu, ses cartes et ses raccourcis disparaissent de l\'écran. Le bouton éteint reste visible pour la réactiver quand tu veux.'},
+ {t:'Tout afficher, tout masquer', x:'Les boutons « Tout afficher » et « Tout masquer » masquent ou réaffichent l\'ensemble des sections en un geste. Le compteur te dit combien de sections sont affichées, et la barre se réduit quand tu défiles.'},
+ {t:'Ton profil', x:'Clique sur « Mon profil » pour créer ton espace : prénom, pseudo, pronoms, ville, avatar, couleur. Tu peux avoir plusieurs profils isolés sur le même appareil : chacun a ses données, rien ne se mélange.'},
+ {t:'Sécurité et code', x:'Le code de verrouillage est facultatif (4 à 8 chiffres). Il verrouille l\'écran, manuellement ou automatiquement. À retenir : c\'est un écran de verrouillage, pas un chiffrement.'},
+ {t:'Sauvegarde', x:'Exporte ta sauvegarde de temps en temps. Si tu changes de téléphone, l\'option « Changer de téléphone : retrouver mon profil » importe ton fichier. Un rappel s\'affiche si ta dernière sauvegarde a plus de 30 jours.'},
+ {t:'Mode discret et sortie rapide', x:'En haut à droite, « Discret » neutralise les couleurs et le titre de la page. « Sortie rapide » te conduit ailleurs immédiatement. Ni l\'un ni l\'autre n\'est une protection absolue, mais ils limitent l\'outing en cas de regard qui traîne.'},
+ {t:'Ton journal intime', x:'Dans la catégorie Journal, tu peux noter ton humeur et son intensité, écrire librement, répondre à la question du jour, regarder ton calendrier et ta courbe d\'humeur, télécharger une carte d\'humeur, te laisser une lettre, tenir une gratitude et des objectifs.'},
+ {t:'Mots doux et communauté', x:'La boîte à mots doux, la charte de bienveillance et la section allié·es te rappellent les règles de respect : prénom et pronoms, consentement, confidentialité, pas de deadname ni de mégenrage.'},
+ {t:'Démarches et documents', x:'La partie Démarches explique le changement de prénom, propose un générateur de lettres et un suivi imprimable. Les Documents renvoient aux sources officielles (Service-Public.fr, Légifrance, Défenseur des droits).'},
+ {t:'Annuaire et droits', x:'L\'annuaire liste des associations françaises, filtrables par besoin et par ville, avec une carte et un tri par distance. La partie Lois rappelle les articles du code pénal et propose un journal de preuves et des modèles de plainte.'},
+ {t:'Partager seulement si tu veux', x:'Rien n\'est publié automatiquement. Les boutons « Partager mon humeur » ou « Copier le modèle » préparent un texte ou une image : c\'est toi qui décides de coller et publier sur Facebook. L\'espace pro est en construction et n\'accepte aucun paiement.'}
+];
+let tutoEtape = 0;
+function ouvrirTuto(){ tutoEtape = 0; rendreTuto(); ouvrirModal('modalTuto'); }
+function rendreTuto(){
+  const e = ETAPES_TUTO[tutoEtape];
+  $('tutoZone').innerHTML = '<p class="petit">Étape ' + (tutoEtape + 1) + ' sur ' + ETAPES_TUTO.length + '</p>' +
+    '<h3 style="margin-top:2px">' + e.t + '</h3><p>' + e.x + '</p>' +
+    '<div style="height:6px;background:#eadde6;border-radius:9px;margin:14px 0"><div style="height:6px;width:' + Math.round((tutoEtape + 1) / ETAPES_TUTO.length * 100) + '%;background:#7b3f7a;border-radius:9px"></div></div>' +
+    '<div class="ligne"><button class="btn clair auto" onclick="tutoBouger(-1)" ' + (tutoEtape === 0 ? 'disabled' : '') + '>Précédent</button>' +
+    '<button class="btn auto" onclick="tutoBouger(1)">' + (tutoEtape === ETAPES_TUTO.length - 1 ? 'Terminer' : 'Suivant') + '</button>' +
+    '<button class="btn clair auto" onclick="fermerModal(\'modalTuto\')">Fermer</button></div>';
+}
+function tutoBouger(d){
+  if(d < 0){ tutoEtape = Math.max(0, tutoEtape - 1); rendreTuto(); return; }
+  if(tutoEtape === ETAPES_TUTO.length - 1){ S_set('amg_tuto_vu', true); fermerModal('modalTuto'); return; }
+  tutoEtape++; rendreTuto();
+}
+
+/* ========== AIDE-MÉMOIRE ========== */
+function ouvrirAideMemoire(){
+  const nums = [
+    ['17','Police, gendarmerie — urgence', 'tel:17'],
+    ['112','Urgence générale (Union européenne)', 'tel:112'],
+    ['3018','Harcèlement scolaire et violences numériques — gratuit, 7 j/7 de 9 h à 23 h', 'tel:3018'],
+    ['3114','Prévention du suicide — 24 h/24, 7 j/7', 'tel:3114'],
+    ['3928','Défenseur des droits — lundi au samedi, 9 h 30 à 19 h', 'tel:3928'],
+    ['01 48 06 42 41','SOS homophobie — ligne d\'écoute (horaires sur leur site)', 'tel:+33148064241'],
+    ['09 39 03 63 03','Le Refuge — ligne d\'écoute, appel ou SMS, 7 j/7 de 8 h à minuit', 'tel:0939036303'],
+    ['0 810 20 30 40','Ligne Azur — écoute LGBT, 7 j/7 de 8 h à 23 h', 'tel:0810203040'],
+    ['0 800 235 236','Fil Santé Jeunes — écoute anonyme et gratuite', 'tel:0800235236']
+  ];
+  $('aideZone').innerHTML = nums.map(n => '<div class="tarif"><span><strong>' + n[0] + '</strong> — ' + n[1] + '</span><a class="btn doux petit" href="' + n[2] + '">Appeler</a></div>').join('') +
+    '<p class="tres-petit">Les horaires indiqués sont ceux trouvés sur les sites officiels au moment de la rédaction ; vérifie-les si le temps a passé.</p>' +
+    '<h3>Réflexes</h3><ul class="propre"><li>En cas de danger immédiat : 17 ou 112.</li><li>Capture les messages avant qu\'ils ne disparaissent.</li><li>Note date, heure, lieu et mots exacts dans le journal de preuves.</li><li>Rien n\'est publié sur Facebook sans que tu le décides.</li><li>Sortie rapide en haut de l\'écran à tout moment.</li></ul>';
+  ouvrirModal('modalAide');
+}
+
+/* ========== JOURNAL ========== */
+const HUMEURS = [
+ {e:'😞', n:'Très mal', c:'#8e7ca8'},
+ {e:'😕', n:'Difficile', c:'#b9a0c9'},
+ {e:'😐', n:'Neutre', c:'#c9bccc'},
+ {e:'🙂', n:'Plutôt bien', c:'#a8cfb0'},
+ {e:'😊', n:'Bien', c:'#7fbf94'}
+];
+const QUESTIONS = [
+ "Qu'est-ce qui m'a fait du bien aujourd'hui, même un tout petit peu ?",
+ "De quoi aurais-je besoin pour me sentir plus en sécurité cette semaine ?",
+ "Qu'est-ce que j'aimerais dire à la personne que j'étais il y a un an ?",
+ "Quelle a été ma plus grande fierté récemment ?",
+ "Qu'est-ce qui m'a coûté de l'énergie aujourd'hui ?",
+ "À qui pourrais-je écrire ce soir sans avoir peur du jugement ?",
+ "Qu'est-ce que j'ai envie de porter demain ?",
+ "Quel mot me correspond le mieux aujourd'hui ?",
+ "Qu'est-ce que je peux m'offrir de doux dans les prochains jours ?",
+ "Quelle peur m'accompagne en ce moment, et que puis-je faire avec elle ?",
+ "Qu'est-ce que je n'ai plus envie de porter pour les autres ?",
+ "Qu'est-ce que je veux célébrer, même si ce n'est pas parfait ?",
+ "Quel pas concret puis-je faire cette semaine pour avancer ?",
+ "De qui j'aimerais recevoir un mot ou un signe ?",
+ "Qu'est-ce que j'ai appris sur moi ces derniers jours ?"
+];
+let questionCourante = 0, filtreJours = 'toutes', moisAffiche = new Date();
+
+function initJournal(){
+  const z = $('humeurs'); z.innerHTML = '';
+  HUMEURS.forEach((h, i) => {
+    const b = document.createElement('button'); b.className = 'humeur'; b.type = 'button';
+    b.innerHTML = '<span>' + h.e + '</span>' + h.n; b.onclick = () => choisirHumeur(i);
+    z.appendChild(b);
+  });
+  questionCourante = Math.floor(Math.random() * QUESTIONS.length);
+  $('questionJour').textContent = QUESTIONS[questionCourante];
+}
+function choisirHumeur(i){
+  humeurChoisie = i;
+  document.querySelectorAll('#humeurs .humeur').forEach((b, k) => b.classList.toggle('actif', k === i));
+}
+function autreQuestion(){ questionCourante = (questionCourante + 1) % QUESTIONS.length; $('questionJour').textContent = QUESTIONS[questionCourante]; }
+function enregistrerEntree(){
+  if(!P){ alert('Crée un profil dans « Mon profil » pour garder ton journal sur cet appareil.'); return; }
+  const t = $('jTexte').value.trim();
+  const h = humeurChoisie === null ? 2 : humeurChoisie;
+  P.journal.push({id: Date.now() + '' + Math.floor(Math.random()*999), d: Date.now(), h: h, intens: parseInt($('intensite').value, 10), texte: t, question: QUESTIONS[questionCourante]});
+  sauverProfil();
+  $('jTexte').value = ''; humeurChoisie = null;
+  document.querySelectorAll('#humeurs .humeur').forEach(b => b.classList.remove('actif'));
+  rendreJournal(); dessinerCarte();
+}
+function filtreEntrees(f, bouton){ filtreJours = f; document.querySelectorAll('#sec-journal .choix button').forEach(b => b.classList.remove('actif')); bouton.classList.add('actif'); rendreJournal(); }
+function entreesFiltrees(){
+  if(!P) return [];
+  const l = P.journal.slice().sort((a,b) => b.d - a.d);
+  if(filtreJours === 'toutes') return l;
+  const lim = Date.now() - parseInt(filtreJours, 10) * 86400000;
+  return l.filter(e => e.d >= lim);
+}
+function rendreJournal(){
+  const z = $('listeEntrees');
+  if(!P){ z.innerHTML = '<p class="petit">Le journal demande un profil local. Ouvre « Mon profil » pour en créer un : rien ne quittera cet appareil.</p>'; $('graphique').innerHTML = ''; $('calendrier').innerHTML = ''; $('statsHumeur').textContent = ''; return; }
+  const l = entreesFiltrees();
+  z.innerHTML = l.length ? l.map(e =>
+    '<div class="entree"><div class="date">' + new Date(e.d).toLocaleDateString('fr-FR', {weekday:'long', day:'numeric', month:'long', year:'numeric'}) + ' · ' + HUMEURS[e.h].e + ' ' + HUMEURS[e.h].n + ' · intensité ' + e.intens + '/5</div>' +
+    (e.texte ? '<p>' + echapper(e.texte) + '</p>' : '') +
+    '<p class="tres-petit">Question du jour : ' + echapper(e.question || '') + '</p>' +
+    '<button class="btn clair petit" onclick="supprimerEntree(\'' + e.id + '\')">Supprimer</button></div>'
+  ).join('') : '<p class="petit">Aucune entrée pour l\'instant. Même trois mots suffisent.</p>';
+
+  // statistiques
+  const tot = P.journal.length;
+  if(tot){ const moy = P.journal.reduce((s,e) => s + e.h, 0) / tot; $('statsHumeur').textContent = tot + ' entrée' + (tot > 1 ? 's' : '') + ' · humeur moyenne ' + moy.toFixed(1) + ' / 4 · dernière : ' + new Date(P.journal[P.journal.length-1].d).toLocaleDateString('fr-FR'); }
+  else $('statsHumeur').textContent = 'Pas encore de statistique.';
+
+  // graphique SVG (30 derniers jours)
+  const svg = $('graphique'); const W = 600, H = 190, pad = 26;
+  const trente = P.journal.filter(e => e.d >= Date.now() - 30*86400000).sort((a,b) => a.d - b.d);
+  let s = '<line x1="' + pad + '" y1="' + (H - pad) + '" x2="' + (W - pad) + '" y2="' + (H - pad) + '" stroke="#eadde6"/>';
+  s += '<line x1="' + pad + '" y1="' + pad + '" x2="' + pad + '" y2="' + (H - pad) + '" stroke="#eadde6"/>';
+  HUMEURS.forEach((h, i) => { const y = pad + (4 - i) * ((H - 2*pad) / 4); s += '<text x="2" y="' + (y + 4) + '" font-size="13">' + h.e + '</text>'; });
+  if(trente.length > 1){
+    const pts = trente.map((e, i) => { const x = pad + (trente.length === 1 ? 0 : i * (W - 2*pad) / (trente.length - 1)); const y = pad + (4 - e.h) * ((H - 2*pad) / 4); return x.toFixed(1) + ',' + y.toFixed(1); }).join(' ');
+    s += '<polyline points="' + pts + '" fill="none" stroke="#7b3f7a" stroke-width="2.5" stroke-linejoin="round"/>';
+  }
+  trente.forEach((e, i) => { const x = pad + (trente.length === 1 ? (W - 2*pad)/2 : i * (W - 2*pad) / (trente.length - 1)); const y = pad + (4 - e.h) * ((H - 2*pad) / 4); s += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="4" fill="' + HUMEURS[e.h].c + '"/>'; });
+  if(!trente.length) s += '<text x="300" y="100" font-size="15" text-anchor="middle" fill="#8a7b90">Écris une entrée pour voir ta courbe</text>';
+  svg.innerHTML = s;
+
+  dessinerCalendrier();
+  rendreLettres(); rendreGratitude(); rendreObjectifs();
+}
+function supprimerEntree(id){ if(!P) return; if(!confirm('Supprimer cette entrée ?')) return; P.journal = P.journal.filter(e => e.id !== id); sauverProfil(); rendreJournal(); }
+function joursDuMois(an, m){ return new Date(an, m + 1, 0).getDate(); }
+function changerMois(d){ moisAffiche.setMonth(moisAffiche.getMonth() + d); dessinerCalendrier(); }
+function dessinerCalendrier(){
+  const z = $('calendrier'); const an = moisAffiche.getFullYear(), m = moisAffiche.getMonth();
+  $('moisNom').textContent = moisAffiche.toLocaleDateString('fr-FR', {month:'long', year:'numeric'});
+  const premier = (new Date(an, m, 1).getDay() + 6) % 7; // lundi = 0
+  let s = ['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'].map(j => '<div class="tete">' + j + '</div>').join('');
+  for(let i = 0; i < premier; i++) s += '<div class="vide"></div>';
+  const nb = joursDuMois(an, m), auj = new Date();
+  for(let j = 1; j <= nb; j++){
+    const debut = new Date(an, m, j).setHours(0,0,0,0), fin = debut + 86400000;
+    let e = P ? P.journal.filter(x => x.d >= debut && x.d < fin) : [];
+    let style = '', title = '';
+    if(e.length){ const der = e[e.length - 1]; style = ' style="background:' + HUMEURS[der.h].c + '55;border-color:' + HUMEURS[der.h].c + '"'; title = ' title="' + HUMEURS[der.h].n + '"'; }
+    const estAuj = (j === auj.getDate() && m === auj.getMonth() && an === auj.getFullYear());
+    s += '<div' + (estAuj ? ' class="auj"' : '') + style + title + '>' + j + '</div>';
+  }
+  z.innerHTML = s;
+}
+function dessinerCarte(){
+  const c = $('carteCanvas'); if(!c) return; const ctx = c.getContext('2d');
+  const h = HUMEURS[humeurChoisie === null ? 2 : humeurChoisie];
+  const g = ctx.createLinearGradient(0, 0, 600, 800); g.addColorStop(0, '#5a2b59'); g.addColorStop(1, '#e79db9');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, 600, 800);
+  ctx.fillStyle = 'rgba(255,255,255,.12)'; ctx.beginPath(); ctx.arc(480, 130, 150, 0, 7); ctx.fill(); ctx.beginPath(); ctx.arc(90, 690, 130, 0, 7); ctx.fill();
+  ctx.textAlign = 'center'; ctx.fillStyle = '#fff';
+  ctx.font = 'bold 34px Georgia'; ctx.fillText('À Mon Genre', 300, 90);
+  ctx.font = '300px Arial'; ctx.fillText(h.e, 300, 420);
+  ctx.font = 'bold 50px Georgia'; ctx.fillText(h.n, 300, 530);
+  ctx.font = '30px Georgia'; ctx.fillText('Intensité ' + ($('intensite') ? $('intensite').value : '3') + ' / 5', 300, 590);
+  ctx.font = '28px Georgia'; ctx.fillText(new Date().toLocaleDateString('fr-FR', {day:'numeric', month:'long', year:'numeric'}), 300, 660);
+  ctx.font = 'italic 26px Georgia'; ctx.fillText('« Un jour plus doux arrive. »', 300, 725);
+}
+function telechargerCarte(){
+  dessinerCarte();
+  const c = $('carteCanvas'); try{ const a = document.createElement('a'); a.href = c.toDataURL('image/png'); a.download = 'carte-humeur-' + new Date().toISOString().slice(0,10) + '.png'; a.click(); }catch(e){ alert('Téléchargement impossible sur ce navigateur.'); }
+}
+function partagerHumeur(){
+  const h = HUMEURS[humeurChoisie === null ? 2 : humeurChoisie];
+  const txt = 'Aujourd\'hui, mon humeur : ' + h.e + ' ' + h.n + ' (intensité ' + ($('intensite') ? $('intensite').value : '3') + '/5). ' + '« ' + 'Un jour plus doux arrive.' + ' »';
+  copierTexte(txt); telechargerCarte();
+  alert('Rien n\'est publié automatiquement.\n\nLe texte est copié et la carte est téléchargée. Si tu le veux, tu peux maintenant les publier toi-même sur Facebook.');
+}
+function enregistrerLettre(){
+  if(!P){ alert('Crée un profil pour garder ta lettre.'); return; }
+  const t = $('lettreTexte').value.trim(); if(!t) return;
+  P.lettres.push({id: Date.now() + '', d: Date.now(), ouvrir: Date.now() + 30 * 86400000, texte: t}); sauverProfil(); $('lettreTexte').value = ''; rendreLettres();
+  alert('Lettre scellée. Elle se rouvrira dans 30 jours — ou tout de suite, si tu en as besoin plus tôt.');
+}
+function rendreLettres(){
+  const z = $('mesLettres'); if(!P){ z.innerHTML = ''; return; }
+  z.innerHTML = P.lettres.length ? P.lettres.map(l => '<div class="entree"><div class="date">Écrite le ' + new Date(l.d).toLocaleDateString('fr-FR') + ' · à ouvrir le ' + new Date(l.ouvrir).toLocaleDateString('fr-FR') + '</div><button class="btn doux petit" onclick="lireLettre(\'' + l.id + '\', this)">Ouvrir la lettre</button> <button class="btn clair petit" onclick="supprimerLettre(\'' + l.id + '\')">Supprimer</button><div class="lettreCorps" data-id="' + l.id + '"></div></div>').join('') : '';
+}
+function lireLettre(id, bouton){ if(!P) return; const l = P.lettres.find(x => x.id === id); if(!l) return; const c = bouton.parentNode.querySelector('.lettreCorps'); c.innerHTML = '<p style="white-space:pre-wrap">' + echapper(l.texte) + '</p>'; bouton.style.display = 'none'; }
+function supprimerLettre(id){ if(!P) return; P.lettres = P.lettres.filter(x => x.id !== id); sauverProfil(); rendreLettres(); }
+function ajouterGratitude(){ if(!P){ alert('Crée un profil pour garder ta gratitude.'); return; } const t = $('gratitudeInput').value.trim(); if(!t) return; P.gratitude.push({t, d: Date.now()}); sauverProfil(); $('gratitudeInput').value = ''; rendreGratitude(); }
+function rendreGratitude(){ const z = $('listeGratitude'); if(!P){ z.innerHTML = ''; return; } z.innerHTML = P.gratitude.filter(g => !g.t.startsWith('Mot doux : ')).map((g, i) => '<li>' + echapper(g.t) + ' <button class="btn clair petit" onclick="retirerGratitude(' + i + ')">✕</button></li>').join(''); }
+function retirerGratitude(i){ if(!P) return; const l = P.gratitude.filter(g => !g.t.startsWith('Mot doux : ')); const x = l[i]; const idx = P.gratitude.indexOf(x); if(idx > -1) P.gratitude.splice(idx, 1); sauverProfil(); rendreGratitude(); }
+function ajouterObjectif(){ if(!P){ alert('Crée un profil pour garder tes objectifs.'); return; } const t = $('objectifInput').value.trim(); if(!t) return; P.objectifs.push({t, d: Date.now(), fait: false}); sauverProfil(); $('objectifInput').value = ''; rendreObjectifs(); }
+function rendreObjectifs(){ const z = $('listeObjectifs'); if(!P){ z.innerHTML = ''; return; } z.innerHTML = P.objectifs.map((o, i) => '<li><label><input type="checkbox" ' + (o.fait ? 'checked' : '') + ' onchange="basculerObjectif(' + i + ')"> ' + echapper(o.t) + '</label> <button class="btn clair petit" onclick="retirerObjectif(' + i + ')">✕</button></li>').join(''); }
+function basculerObjectif(i){ if(!P) return; P.objectifs[i].fait = !P.objectifs[i].fait; sauverProfil(); }
+function retirerObjectif(i){ if(!P) return; P.objectifs.splice(i, 1); sauverProfil(); rendreObjectifs(); }
+function exporterJournal(){
+  if(!P){ alert('Aucun profil actif.'); return; }
+  let t = 'À MON GENRE — JOURNAL INTIME\nExporté le ' + new Date().toLocaleString('fr-FR') + '\nProfil : ' + (profilMeta(courant) || {}).prenom + '\n\n';
+  P.journal.slice().sort((a,b) => a.d - b.d).forEach(e => { t += '── ' + new Date(e.d).toLocaleString('fr-FR') + ' — ' + HUMEURS[e.h].n + ' (intensité ' + e.intens + '/5)\n' + (e.texte || '(pas de texte)') + '\nQuestion : ' + (e.question || '') + '\n\n'; });
+  t += '\nGRATITUDE\n' + P.gratitude.map(g => '- ' + g.t).join('\n') + '\n\nOBJECTIFS\n' + P.objectifs.map(o => '- [' + (o.fait ? 'x' : ' ') + '] ' + o.t).join('\n') + '\n\nLETTRES\n' + P.lettres.map(l => '[' + new Date(l.d).toLocaleDateString('fr-FR') + ']\n' + l.texte).join('\n\n');
+  telechargerTexte('journal-a-mon-genre.txt', t);
+}
+
+/* ========== ANNUAIRE ========== */
+const ASSOS = [
+ {id:'acceptess', nom:'Acceptess-T', ville:'Paris', lat:48.89, lon:2.35, cats:['santé','accompagnement','écoute'], tel:'01 42 29 23 67', site:'https://www.acceptess-t.com', note:"Association d'auto-support et de lutte contre l'exclusion et les discriminations liées à l'identité de genre : accompagnement social, santé sexuelle, dépistage."},
+ {id:'outrans', nom:'OUTrans', ville:'Paris', lat:48.86, lon:2.35, cats:['écoute','entraide','santé'], mail:'contact@outrans.org', site:'https://outrans.org', note:"Association féministe d'auto-support trans, ouverte aux personnes trans et à leurs proches."},
+ {id:'clgbtparis', nom:'Centre LGBTQI+ Paris-Île-de-France', ville:'Paris', lat:48.862, lon:2.352, cats:['accueil','écoute','santé','culture'], tel:'01 43 57 21 47', site:'https://www.centrelgbtparis.org', note:"Lieu d'accueil, d'information et d'orientation : permanences, soutien psychologique, juridique et emploi."},
+ {id:'est', nom:'Espace Santé Trans', ville:'Île-de-France', lat:48.9, lon:2.4, cats:['santé'], site:'https://espacesantetrans.fr', note:"Réseau de santé trans francilien : ressources et annuaire de professionnels."},
+ {id:'pastt', nom:'PASTT — Prévention action santé travail pour les transgenres', ville:'Paris', lat:48.87, lon:2.36, cats:['santé','emploi'], site:'https://regis-pastt.asso-web.com', note:"Prévention, santé et insertion professionnelle pour les personnes transgenres."},
+ {id:'mag', nom:'MAG Jeunes LGBT+', ville:'Paris', lat:48.87, lon:2.36, cats:['jeunesse','écoute'], site:'https://www.mag-jeunes.org', note:"Association d'accueil et d'information pour les jeunes LGBT+."},
+ {id:'sos', nom:'SOS homophobie', ville:'National', lat:48.84, lon:2.38, cats:['écoute','juridique'], tel:'01 48 06 42 41', site:'https://www.sos-homophobie.org', note:"Ligne d'écoute anonyme, tchat et soutien juridique contre les LGBTIphobies. Horaires variables : voir leur site."},
+ {id:'interlgbt', nom:'Inter-LGBT', ville:'Paris', lat:48.86, lon:2.36, cats:['droits','militantisme'], site:'https://www.inter-lgbt.org', note:"Interassociative lesbienne, gaie, bi et trans : dialogue avec les pouvoirs publics, Marche des fiertés."},
+ {id:'refuge', nom:'Fondation Le Refuge', ville:'National — siège Montpellier', lat:43.61, lon:3.88, cats:['jeunesse','hébergement','écoute'], tel:'09 39 03 63 03', site:'https://le-refuge.org', note:"Héberge et accompagne les jeunes LGBTI+ de 18 à 25 ans rejetés par leur famille. Ligne d'écoute par appel ou SMS, 7 j/7 de 8 h à minuit."},
+ {id:'chrysalide', nom:'Chrysalide', ville:'Lyon', lat:45.77, lon:4.83, cats:['écoute','entraide','juridique'], site:'https://www.chrysalide-asso.fr', note:"Association trans de Lyon : groupes de parole, entraide, information juridique et santé."},
+ {id:'rita', nom:'RITA — Ressort Intersexe et Trans en Action', ville:'Grenoble', lat:45.19, lon:5.72, cats:['entraide','santé'], site:'http://rita.poivron.org', note:"Association grenobloise d'entraide et de ressources pour les personnes trans et intersexes."},
+ {id:'ouesttrans', nom:'Ouest Trans', ville:'Rennes', lat:48.11, lon:-1.68, cats:['écoute','entraide'], site:'https://ouesttrans.wixsite.com/ouesttrans', note:"Association trans bretonne : accueil, écoute et convivialité."},
+ {id:'tia', nom:'Trans Inter Action', ville:'Nantes', lat:47.21, lon:-1.55, cats:['entraide','droits','militantisme'], site:'https://www.trans-inter-action.fr', note:"Association nantaise d'entraide et de défense des droits des personnes trans ; tient une liste d'associations par région."},
+ {id:'reboo', nom:'Reboo-T', ville:'Nantes', lat:47.22, lon:-1.56, cats:['jeunesse','entraide'], site:'https://reboo-t.wixsite.com/reboo-t', note:"Association nantaise tournée vers les jeunes trans et leurs proches."},
+ {id:'entrans', nom:'En-Trans', ville:'Lille / Lens', lat:50.63, lon:3.06, cats:['entraide','santé'], site:'https://en-trans.org', note:"Association trans des Hauts-de-France : groupes, écoute, accompagnement."},
+ {id:'cpmg', nom:"C'est pas mon genre !", ville:'Lille', lat:50.63, lon:3.07, cats:['jeunesse','entraide'], site:'https://www.cestpasmongenre.com', note:"Collectif lillois jeune et étudiant sur les questions de genre."},
+ {id:'ant', nom:'ANT — Association Nationale Transgenre', ville:'National', lat:48.7, lon:6.18, cats:['droits','entraide'], site:'https://ant-france.eu', note:"Association nationale avec des antennes locales (Nancy, Metz, Lille notamment)."},
+ {id:'sts', nom:'Support Transgenre Strasbourg', ville:'Strasbourg', lat:48.58, lon:7.75, cats:['écoute','entraide'], site:'http://www.sts67.org', note:"Association trans strasbourgeoise : écoute, entraide, informations."},
+ {id:'arcts', nom:'ARCTS — Amicale Radicale des Cafés Trans de Strasbourg', ville:'Strasbourg', lat:48.59, lon:7.74, cats:['convivialité','entraide'], site:'https://www.arcts.fr', note:"Rencontres conviviales entre personnes trans à Strasbourg."},
+ {id:'t30', nom:'Trans 3.0', ville:'Bordeaux', lat:44.84, lon:-0.57, cats:['entraide','santé'], note:"Association trans bordelaise, au Centre LGBT Le Girofard."},
+ {id:'ttime', nom:'T-Time — Trans 13', ville:'Marseille', lat:43.30, lon:5.37, cats:['santé','entraide'], note:"Groupe trans de la région PACA, autour de la santé et de l'entraide."},
+ {id:'atca', nom:"ATCA — Association des Transgenres de la Côte d'Azur", ville:'Nice', lat:43.71, lon:7.26, cats:['entraide','écoute'], note:"Association d'entraide niçoise."},
+ {id:'transmission', nom:'Trans-mission Var', ville:'Toulon', lat:43.12, lon:5.93, cats:['entraide'], site:'https://www.facebook.com/transmission83/', note:"Association varoise d'entraide."},
+ {id:'clart', nom:'Clar-T', ville:'Toulouse', lat:43.60, lon:1.44, cats:['entraide','santé'], note:"Association trans toulousaine, au centre LGBT."},
+ {id:'transposees', nom:'Trans Posé·e·s', ville:'Tours', lat:47.39, lon:0.69, cats:['entraide'], note:"Association trans tourangelle."},
+ {id:'marsha', nom:'Marsha', ville:'Saint-Étienne', lat:45.44, lon:4.39, cats:['entraide'], note:"Association trans stéphanoise."},
+ {id:'getin', nom:"GETIN — Groupe d'Entraide Transidentitaire et Intersexe Normandie", ville:'Rouen', lat:49.44, lon:1.10, cats:['entraide','écoute'], mail:'transinter.normandie@gmail.com', note:"Groupe d'entraide normand."},
+ {id:'aedelphes', nom:'Ædelphes', ville:'Caen / Rennes', lat:49.18, lon:-0.37, cats:['écoute','entraide'], site:'https://www.facebook.com/Aedelphes/', note:"Association d'écoute et de partage autour du genre."},
+ {id:'divergenre', nom:'Divergenre', ville:'Amiens', lat:49.89, lon:2.30, cats:['jeunesse','entraide'], mail:'divergenre80@gmail.com', note:"Association amiénoise autour des questions de genre."},
+ {id:'fti', nom:'Fédération Trans et Intersexe', ville:'National', lat:48.86, lon:2.30, cats:['droits','militantisme'], mail:'contact@federationtransinter.org', site:'https://federationtransinter.org', note:"Fédération qui regroupe des associations trans et intersexes."},
+ {id:'abc', nom:'ABC — Association Beaumont Continental', ville:'Garches', lat:48.84, lon:2.19, cats:['écoute','santé'], site:'https://abc-transidentite.fr', note:"Association historique d'information et de soutien aux personnes transidentitaires."},
+ {id:'contact', nom:'Contact', ville:'National', lat:46.8, lon:2.4, cats:['familles','écoute'], site:'https://www.asso-contact.org', note:"Association pour les familles et les proches LGBT : écoute et groupes de rencontres."}
+];
+let assosCats = ['toutes'], geoPos = null, assoFavorisSeuls = false;
+function initAssos(){
+  const z = $('assoCats');
+  const cats = ['toutes','écoute','entraide','santé','jeunesse','juridique','familles','emploi','hébergement','droits','accompagnement','convivialité'];
+  z.innerHTML = cats.map(c => '<button class="puce' + (c === 'toutes' ? ' actif' : '') + '" onclick="filtrerAsso(\'' + c + '\', this)">' + c + '</button>').join('');
+}
+function filtrerVille(v){ $('assoRecherche').value = v; rendreAssos(); }
+function filtrerAsso(c, bouton){ assosCats = [c]; document.querySelectorAll('#assoCats .puce').forEach(b => b.classList.remove('actif')); bouton.classList.add('actif'); rendreAssos(); }
+function afficherFavoris(){ assoFavorisSeuls = !assoFavorisSeuls; rendreAssos(); }
+function distKm(a, b, lat, lon){ const R = 6371; const dLat = (lat - a) * Math.PI / 180, dLon = (lon - b) * Math.PI / 180; const s = Math.sin(dLat/2)**2 + Math.cos(a*Math.PI/180) * Math.cos(lat*Math.PI/180) * Math.sin(dLon/2)**2; return R * 2 * Math.atan2(Math.sqrt(s), Math.sqrt(1 - s)); }
+function trierParDistance(){
+  if(!navigator.geolocation){ alert('Géolocalisation non disponible sur ce navigateur.'); return; }
+  navigator.geolocation.getCurrentPosition(p => { geoPos = {lat:p.coords.latitude, lon:p.coords.longitude}; rendreAssos(); }, e => alert('Géolocalisation refusée ou impossible : ' + e.message));
+}
+function basculerFavori(id){
+  if(!P){ alert('Crée un profil pour garder tes favoris.'); return; }
+  P.favoris = P.favoris || [];
+  const i = P.favoris.indexOf(id); if(i > -1) P.favoris.splice(i, 1); else P.favoris.push(id);
+  sauverProfil(); rendreAssos();
+}
+function assosFiltrees(){
+  const q = ($('assoRecherche').value || '').toLowerCase().trim();
+  let l = ASSOS.filter(a => {
+    const okCat = assosCats[0] === 'toutes' || a.cats.indexOf(assosCats[0]) > -1;
+    const txt = (a.nom + ' ' + a.ville + ' ' + a.note + ' ' + a.cats.join(' ')).toLowerCase();
+    return okCat && (!q || txt.indexOf(q) > -1);
+  });
+  if(assoFavorisSeuls && P) l = l.filter(a => (P.favoris || []).indexOf(a.id) > -1);
+  if(geoPos) l = l.slice().sort((a,b) => distKm(geoPos.lat, geoPos.lon, a.lat, a.lon) - distKm(geoPos.lat, geoPos.lon, b.lat, b.lon));
+  return l;
+}
+function rendreAssos(){
+  const l = assosFiltrees();
+  $('nbAssos').textContent = l.length + ' structure' + (l.length > 1 ? 's' : '') + ' affichée' + (l.length > 1 ? 's' : '') + (assoFavorisSeuls ? ' · favoris seulement' : '') + (geoPos ? ' · triées par distance' : '') + '. Annuaire non exhaustif.';
+  $('listeAssos').innerHTML = l.length ? l.map(a => {
+    const fav = P && (P.favoris || []).indexOf(a.id) > -1;
+    const d = geoPos ? Math.round(distKm(geoPos.lat, geoPos.lon, a.lat, a.lon)) + ' km · ' : '';
+    return '<div class="asso" id="asso-' + a.id + '"><div><h4>' + echapper(a.nom) + '</h4><p class="tres-petit">' + d + '<button class="puce" data-ville="' + echapper(a.ville) + '" onclick="filtrerVille(this.dataset.ville)">' + echapper(a.ville) + '</button> · ' + a.cats.map(echapper).join(', ') + '</p><p class="petit">' + echapper(a.note) + '</p>' +
+      (a.tel ? '<a class="btn doux petit" href="tel:' + a.tel.replace(/\s/g,'') + '">' + echapper(a.tel) + '</a>' : '') +
+      (a.mail ? '<a class="btn clair petit" href="mailto:' + a.mail + '">Écrire</a>' : '') +
+      (a.site ? '<a class="btn clair petit" href="' + a.site + '" target="_blank" rel="noopener">Site ↗</a>' : '') +
+      '</div><button class="étoile' + (fav ? ' on' : '') + '" onclick="basculerFavori(\'' + a.id + '\')" aria-label="Ajouter aux favoris">' + (fav ? '★' : '☆') + '</button></div>';
+  }).join('') : '<p class="petit">Aucune structure ne correspond à cette recherche. Essaie un autre mot ou une autre catégorie.</p>';
+  dessinerCarteAssos(l);
+}
+function dessinerCarteAssos(l){
+  const svg = $('carteSvg'); const W = 600, H = 620;
+  const X = lon => 40 + (lon + 5.5) * (520 / 15.5);
+  const Y = lat => 30 + (51.5 - lat) * (560 / 11);
+  let s = '<polygon points="' + [[-1.5,43.4],[0.5,46],[2.5,51],[5,49.5],[8,49],[8.2,44.5],[3,43.2],[3,42.5],[0.5,42.8]].map(p => X(p[0]).toFixed(0) + ',' + Y(p[1]).toFixed(0)).join(' ') + '" fill="#dfe9f3" stroke="#c3d2e2" stroke-width="2"/>';
+  l.forEach(a => { const x = X(a.lon), y = Y(a.lat); s += '<circle class="point" cx="' + x.toFixed(0) + '" cy="' + y.toFixed(0) + '" r="7" fill="#7b3f7a" opacity=".85" onclick="montrerAsso(\'' + a.id + '\')"><title>' + echapper(a.nom) + ' — ' + echapper(a.ville) + '</title></circle>'; });
+  svg.innerHTML = s;
+}
+function montrerAsso(id){ const e = $('asso-' + id); if(e){ e.scrollIntoView({behavior:'smooth', block:'center'}); e.style.outline = '3px solid #f2b45f'; setTimeout(() => e.style.outline = '', 1600); } }
+function ajouterCorrection(){ if(!P){ alert('Crée un profil pour garder tes corrections.'); return; } const t = $('corrAsso').value.trim(); if(!t) return; P.corrections.push(t); sauverProfil(); $('corrAsso').value = ''; rendreCorrections(); }
+function rendreCorrections(){ const z = $('listeCorrections'); if(!P){ z.innerHTML = ''; return; } z.innerHTML = P.corrections.length ? '<ul class="propre">' + P.corrections.map(c => '<li>' + echapper(c) + '</li>').join('') + '</ul>' : ''; }
+
+/* ========== ENTRAIDE ========== */
+function ajouterEntraide(){
+  if(!P){ alert('Crée un profil pour garder tes annonces locales.'); return; }
+  const t = $('entTexte').value.trim(); if(!t){ alert('Écris quelques mots.'); return; }
+  P.entraide.push({id: Date.now() + '', type: $('entType').value, cat: $('entCat').value, ville: $('entVille').value.trim(), texte: t, contact: $('entContact').value.trim(), d: Date.now()});
+  sauverProfil(); $('entTexte').value = ''; $('entContact').value = ''; rendreEntraide();
+}
+function rendreEntraide(){
+  const z = $('listeEntraide'); if(!z) return;
+  if(!P){ z.innerHTML = '<p class="petit">Les annonces restent sur ton appareil et demandent un profil.</p>'; return; }
+  const fv = ($('entFiltreVille').value || '').toLowerCase(), fc = $('entFiltreCat').value;
+  const l = P.entraide.filter(e => (!fv || e.ville.toLowerCase().indexOf(fv) > -1) && (!fc || e.cat === fc)).sort((a,b) => b.d - a.d);
+  z.innerHTML = l.length ? l.map(e => '<div class="entree"><div class="date">' + (e.type === 'offre' ? '🤝 Je peux offrir' : '🫶 Je demande') + ' · ' + echapper(e.cat) + (e.ville ? ' · ' + echapper(e.ville) : '') + ' · ' + new Date(e.d).toLocaleDateString('fr-FR') + '</div><p>' + echapper(e.texte) + '</p>' + (e.contact ? '<p class="tres-petit">Contact : ' + echapper(e.contact) + '</p>' : '') + '<button class="btn doux petit" onclick="copierEntraide(\'' + e.id + '\')">Copier pour partager</button> <button class="btn clair petit" onclick="supprimerEntraide(\'' + e.id + '\')">Supprimer</button></div>').join('') : '<p class="petit">Aucune annonce. Tu peux en ajouter une ci-dessus.</p>';
+}
+function copierEntraide(id){ if(!P) return; const e = P.entraide.find(x => x.id === id); if(!e) return; copierTexte((e.type === 'offre' ? '[À Mon Genre — offre] ' : '[À Mon Genre — demande] ') + e.cat + (e.ville ? ' — ' + e.ville : '') + ' : ' + e.texte + (e.contact ? ' Contact : ' + e.contact : '')); }
+function supprimerEntraide(id){ if(!P) return; P.entraide = P.entraide.filter(x => x.id !== id); sauverProfil(); rendreEntraide(); }
+
+/* ========== DÉMARCHES : SUIVI ET LETTRES ========== */
+const ETAPES_ADMIN = [
+ "Je choisis mon prénom",
+ "Je rassemble les pièces : acte de naissance de moins de 3 mois, pièce d'identité, justificatif de domicile",
+ "Je remplis le Cerfa n° 16233 (ou n° 16234 si mineur)",
+ "Je dépose le dossier en mairie ou au consulat",
+ "Je conserve le récépissé de dépôt",
+ "Je reçois la décision",
+ "Je fais mettre à jour mes actes d'état civil",
+ "Je refais carte d'identité et passeport",
+ "Je préviens employeur, banque, assurances, opérateurs"
+];
+function rendreSuiviAdmin(){
+  const z = $('suiviAdmin'); if(!z) return;
+  const cases = P ? (P.suiviAdmin || {}) : {};
+  z.innerHTML = ETAPES_ADMIN.map((e, i) => '<label style="display:block;padding:4px 0"><input type="checkbox" ' + (cases[i] ? 'checked' : '') + ' onchange="cocherAdmin(' + i + ', this.checked)"> ' + echapper(e) + '</label>').join('');
+}
+function cocherAdmin(i, v){ if(!P){ alert('Crée un profil pour garder ton suivi.'); return; } P.suiviAdmin = P.suiviAdmin || {}; P.suiviAdmin[i] = v; sauverProfil(); }
+function texteSuivi(){
+  const cases = P ? (P.suiviAdmin || {}) : {};
+  return 'À MON GENRE — SUIVI DU CHANGEMENT DE PRÉNOM\n' + new Date().toLocaleDateString('fr-FR') + '\n\n' + ETAPES_ADMIN.map((e, i) => '[' + (cases[i] ? 'x' : ' ') + '] ' + e).join('\n') + '\n\nRappel : mairie du lieu de résidence ou de naissance ; Cerfa n° 16233 (majeur) ; article 60 du code civil.';
+}
+function imprimerSuivi(){ imprimerTexte(texteSuivi()); }
+function telechargerSuivi(){ telechargerTexte('suivi-changement-prenom.txt', texteSuivi()); }
+function genererLettre(){
+  const t = $('lettreType').value;
+  const pa = $('lPrenomActuel').value.trim() || '[prénom(s) actuel(s)]';
+  const nv = $('lNouveau').value.trim() || '[prénom(s) demandés]';
+  const nom = $('lNom').value.trim() || '[nom de famille]';
+  const ad = $('lAdresse').value.trim() || '[adresse]';
+  const v = $('lVille').value.trim() || '[ville]';
+  const d = new Date().toLocaleDateString('fr-FR', {day:'numeric', month:'long', year:'numeric'});
+  let s = '';
+  if(t === 'mairie' || t === 'cerfa'){
+    s = pa + ' ' + nom + '\n' + ad + '\n' + v + '\n\nMairie de ' + v + '\nÀ l\'attention de Madame ou Monsieur l\'officier de l\'état civil\n\n' + v + ', le ' + d + '\n\nObjet : demande de changement de prénom (article 60 du code civil)\n\nMadame ou Monsieur l\'officier de l\'état civil,\n\nJ\'ai l\'honneur de solliciter le changement de mon ou de mes prénom(s), en application de l\'article 60 du code civil.\n\nMon prénom actuel est : ' + pa + '. Je demande à être prénommé·e désormais : ' + nv + '.\n\nCe changement correspond à mon intérêt légitime : il reflète l\'identité dans laquelle je vis au quotidien et me permet d\'être désigné·e par le prénom qui est le mien.\n\nVous trouverez ci-joint : le formulaire de demande dûment rempli, une copie intégrale de mon acte de naissance datant de moins de trois mois, une copie de ma pièce d\'identité en cours de validité et un justificatif de domicile récent.\n\nJe vous remercie de bien vouloir m\'accuser réception de ce dépôt et me délivrer un récépissé.\n\nJe vous prie d\'agréer, Madame ou Monsieur l\'officier de l\'état civil, l\'expression de ma considération respectueuse.\n\n\n' + pa + ' ' + nom + '\nSignature :';
+  } else if(t === 'employeur'){
+    s = pa + ' ' + nom + '\n' + ad + '\n\nÀ l\'attention du service des ressources humaines\n\n' + v + ', le ' + d + '\n\nObjet : prénom d\'usage et civilité\n\nMadame, Monsieur,\n\nJe vous informe que je souhaite que soit utilisé, dans le cadre de mon activité professionnelle et dans nos échanges professionnels, le prénom d\'usage suivant : ' + nv + ', ainsi que la civilité correspondante.\n\nCette demande s\'inscrit dans le respect de mon identité de genre. Je vous remercie de bien vouloir mettre à jour l\'annuaire interne, les courriels et les documents qui mentionnent mon prénom, les documents officiels liés à mon état civil restant régis par celui-ci.\n\nJe reste à votre disposition pour en discuter si besoin.\n\nCordialement,\n\n' + pa + ' ' + nom + '\nSignature :';
+  } else if(t === 'banque'){
+    s = pa + ' ' + nom + '\n' + ad + '\n\nÀ l\'attention du service client\n\n' + v + ', le ' + d + '\n\nObjet : demande de prénom d\'usage et de civilité\n\nMadame, Monsieur,\n\nJe vous demande de bien vouloir faire figurer sur les courriers et documents qui me concernent le prénom d\'usage ' + nv + ' ainsi que la civilité correspondante, et de mettre à jour mon intitulé de compte en conséquence dans vos fichiers internes.\n\nJe vous rappelle que le Défenseur des droits a recommandé le respect du prénom et de la civilité des personnes trans prioritaires sur tous les supports administratifs, même sans modification de l\'état civil.\n\nJe vous remercie de votre retour écrit.\n\nCordialement,\n\n' + pa + ' ' + nom + '\nSignature :';
+  } else if(t === 'ecole'){
+    s = 'Madame, Monsieur,\n\n' + v + ', le ' + d + '\n\nObjet : respect du prénom et de la civilité de mon enfant\n\nMon enfant ' + pa + ' ' + nom + ' souhaite être appelé·e et désigné·e par le prénom ' + nv + ' et la civilité correspondante. Je vous demande de bien vouloir faire respecter ce prénom par l\'équipe éducative, dans la vie de la classe et dans les documents de circulation interne.\n\nLe Défenseur des droits a rappelé qu\'un établissement qui autorise un élève à utiliser un prénom d\'usage pour convenance personnelle mais le refuse à un autre au motif de son identité de genre agit de façon discriminatoire.\n\nAvec mes remerciements,\n\n' + nom + '\nSignature :';
+  } else if(t === 'procureur'){
+    s = pa + ' ' + nom + '\n' + ad + '\n' + v + '\n\nÀ Madame la Procureure de la République / Monsieur le Procureur de la République\nTribunal judiciaire de ' + v + '\n\n' + v + ', le ' + d + '\n\nObjet : recours contre un refus de changement de prénom\n\nMadame ou Monsieur le Procureur,\n\nPar la présente, je conteste la décision de refus opposée à ma demande de changement de prénom, ou la saisine du parquet par l\'officier de l\'état civil quant à son intérêt légitime.\n\nJe demande à être prénommé·e ' + nv + ' en lieu et place de ' + pa + '. Ce prénom correspond à mon identité, est utilisé dans ma vie quotidienne et professionnelle, et le refuser porte atteinte à ma vie privée.\n\nJe sollicite par conséquent un examen bienveillant de ma situation et vous prie de bien vouloir faire droit à ma demande. Conformément à la loi, je me réserve la possibilité de saisir le juge aux affaires familiales.\n\nJe vous prie d\'agréer, Madame ou Monsieur le Procureur, l\'expression de ma haute considération.\n\n' + pa + ' ' + nom + '\nSignature :';
+  }
+  $('lettreSortie').value = s;
+}
+
+/* ========== PREUVES ET PLAINTES ========== */
+function ajouterPreuve(){
+  if(!P){ alert('Crée un profil pour garder ton journal de preuves.'); return; }
+  const f = $('preuveFaits').value.trim(); if(!f){ alert('Décris les faits.'); return; }
+  P.preuves.push({id: Date.now() + '', d: $('preuveDate').value || new Date().toISOString().slice(0,16), lieu: $('preuveLieu').value.trim(), faits:f, temoins: $('preuveTemoins').value.trim(), preuves: $('preuvePreuves').value.trim()});
+  sauverProfil(); $('preuveFaits').value = ''; $('preuveLieu').value = ''; $('preuveTemoins').value = ''; $('preuvePreuves').value = ''; rendrePreuves();
+}
+function rendrePreuves(){
+  const z = $('listePreuves'); if(!z) return;
+  if(!P){ z.innerHTML = ''; return; }
+  z.innerHTML = P.preuves.length ? P.preuves.map(e => '<div class="entree"><div class="date">' + echapper(e.d.replace('T',' à ')) + (e.lieu ? ' · ' + echapper(e.lieu) : '') + '</div><p>' + echapper(e.faits) + '</p><p class="tres-petit">Témoins : ' + echapper(e.temoins || '—') + ' · Preuves : ' + echapper(e.preuves || '—') + '</p><button class="btn clair petit" onclick="supprimerPreuve(\'' + e.id + '\')">Supprimer</button></div>').join('') : '<p class="petit">Aucun fait consigné.</p>';
+}
+function supprimerPreuve(id){ if(!P) return; P.preuves = P.preuves.filter(x => x.id !== id); sauverProfil(); rendrePreuves(); }
+function textePreuves(){
+  if(!P) return '';
+  return 'JOURNAL DE PREUVES — À MON GENRE\nProfil : ' + ((profilMeta(courant) || {}).prenom || '') + '\nExporté le ' + new Date().toLocaleString('fr-FR') + '\n\n' + P.preuves.map((e, i) => '── Fait n° ' + (i+1) + ' — ' + e.d.replace('T',' à ') + '\nLieu : ' + (e.lieu || '—') + '\nFaits : ' + e.faits + '\nTémoins : ' + (e.temoins || '—') + '\nPreuves : ' + (e.preuves || '—') + '\n').join('\n');
+}
+function exporterPreuves(){ if(!P || !P.preuves.length){ alert('Rien à exporter.'); return; } imprimerTexte(textePreuves()); }
+function telechargerPreuvesTxt(){ if(!P || !P.preuves.length){ alert('Rien à télécharger.'); return; } telechargerTexte('journal-de-preuves.txt', textePreuves()); }
+function genererPlainte(){
+  const t = $('plainteType').value; const prof = profilMeta(courant) || {};
+  const nom = (prof.prenom || '[prénom]') + ' [nom]', ad = '[adresse]';
+  const d = new Date().toLocaleDateString('fr-FR');
+  let s = '';
+  if(t === 'simple'){ s = 'Madame ou Monsieur le Procureur de la République,\n\nJe soussigné·e ' + nom + ', demeurant ' + ad + ', ai l\'honneur de porter plainte contre [personne(s) concernée(s)] pour des faits de [qualification : injure, menace, harcèlement, discrimination, violences…] commis le [date] à [lieu].\n\nLes faits : [décrire en détail ce qui s\'est passé, les mots exacts, l\'attitude, les conséquences].\n\nÉléments de preuve : [captures d\'écran, messages, témoins, certificat médical…].\n\nJe déclare être victime de ces faits et souhaite qu\'ils soient portés à la connaissance de la justice. Je demande à être informé·e des suites données.\n\nFait à [ville], le ' + d + '.\n\n' + nom + '\nSignature'; }
+  else if(t === 'procureur'){ s = nom + '\n' + ad + '\n\nÀ Madame la Procureure de la République / Monsieur le Procureur de la République\n\nObjet : signalement de faits à caractère transphobe\n\nMadame ou Monsieur le Procureur,\n\nJ\'ai l\'honneur de porter à votre connaissance des faits commis le [date] à [lieu], à mon encontre : [décrire].\n\nCes faits semblent relev[er] des articles 225-1 et 225-2 du code pénal (discrimination en raison de l\'identité de genre), 222-17 (menaces), 222-33-2-2 (harcèlement), et le cas échéant de la circonstance aggravante prévue à l\'article 132-77 du code pénal.\n\nJe joins les pièces suivantes : [liste].\n\nJe vous prie de bien vouloir me contacter si des éléments complémentaires sont nécessaires.\n\nVeuillez agréer, Madame ou Monsieur le Procureur, l\'expression de ma respectueuse considération.\n\nSigné : ' + nom + '\n\nLe ' + d;}
+  else if(t === 'defenseur'){ s = 'Défenseur des droits\nLibre réponse 71120\n75342 Paris CEDEX 07\n\nObjet : réclamation pour discrimination fondée sur l\'identité de genre\n\nJe soussigné·e ' + nom + ', demeurant ' + ad + ', porte à votre connaissance les faits suivants :\n\n[Date], [lieu], [nature de la discrimination : refus de service, emploi, logement, école, sport, santé…].\n\nJe joins les pièces utiles : [courriers, courriels, captures d\'écran, témoignages, copies de documents administratifs].\n\nJe vous demande de bien vouloir examiner ma situation et me communiquer votre position.\n\nFait à [ville], le ' + d + '.\n\n' + nom + '\nSignature\n\nÀ envoyer ou à saisir aussi par téléphone au 3928 ou en ligne sur defenseurdesdroits.fr.'; }
+  else { s = 'Signalement d\'un contenu en ligne\n\nPlateforme concernée : [Facebook, Instagram, X, TikTok…]\nDate du signalement : ' + d + '\nURL ou nom du compte : [lien]\nNature du contenu : [injure, menace, harcèlement, outing, incitation à la haine]\n\nTexte du signalement :\n« Je signale ce contenu comme portant atteinte à ma dignité en raison de mon identité de genre. Il relève à mon sens des articles de la loi du 29 juillet 1881 et des articles 222-33-2-2 et 225-4-13 du code pénal. Je conserve une copie de ce contenu et de mes échanges avec la plateforme. »\n\nGarde la capture d\'écran et la date du signalement.'; }
+  $('plainteSortie').value = s;
+}
+
+/* ========== ESPACE PRO ========== */
+function interetPro(){
+  const e = $('proEntreprise').value.trim() || '[entreprise]', b = $('proBesoin').value.trim() || '[besoin]', c = $('proContact').value.trim() || '[contact]';
+  $('proSortie').value = 'Manifestation d\'intérêt — Espace pro inclusion À Mon Genre (en construction)\n\nEntreprise : ' + e + '\nIntérêt : ' + b + '\nContact : ' + c + '\n\nJe comprends que les offres sont en construction et ne sont pas actives : cette demande est sans engagement, sans paiement et ne vaut pas commande.\n\nDate : ' + new Date().toLocaleDateString('fr-FR');
+  copierTexte($('proSortie').value);
+}
+function numPasseport(){
+  if(P && P.passeport && P.passeport.num) return P.passeport.num;
+  const al = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let s = ''; for(let i = 0; i < 4; i++) s += al[Math.floor(Math.random()*al.length)];
+  let s2 = ''; for(let i = 0; i < 4; i++) s2 += al[Math.floor(Math.random()*al.length)];
+  return 'AMG-' + s + '-' + s2;
+}
+function champsPasseport(){ return Array.from(document.querySelectorAll('#ppChamps button.actif')).map(b => b.dataset.c); }
+function creerPasseport(){
+  if(!P){ alert('Crée un profil pour garder ton passeport inclusion.'); return; }
+  P.passeport = {num: numPasseport(), prenom: $('ppNom').value.trim(), pronoms: $('ppPronoms').value.trim(), besoin: $('ppBesoin').value.trim(), champs: champsPasseport(), maj: Date.now()};
+  sauverProfil(); rendrePasseport();
+}
+function rendrePasseport(){
+  const z = $('ppZone'); if(!z) return;
+  if(!P || !P.passeport){ z.innerHTML = '<p class="petit">Aucun passeport créé pour ce profil. Le numéro est généré sur ton appareil et reste le même d\'une année sur l\'autre, dans la limite de ce profil.</p>'; return; }
+  const p = P.passeport;
+  let l = 'PASSEPORT INCLUSION — À MON GENRE\nNuméro personnel : ' + p.num + '\n';
+  if(p.champs.indexOf('prénom') > -1) l += 'Prénom : ' + (p.prenom || '—') + '\n';
+  if(p.champs.indexOf('pronoms') > -1) l += 'Pronoms : ' + (p.pronoms || '—') + '\n';
+  if(p.champs.indexOf('aménagement') > -1) l += 'Aménagement souhaité : ' + (p.besoin || '—') + '\n';
+  if(p.champs.indexOf('numéro') > -1) l += 'Numéro du passeport : ' + p.num + '\n';
+  z.innerHTML = '<pre style="white-space:pre-wrap;background:#fff;border:1px dashed var(--bord);border-radius:14px;padding:12px;margin-top:10px">' + echapper(l) + '</pre>' +
+    '<p class="tres-petit">Partagé uniquement si tu le transmets toi-même. Aucune liste d\'entreprise des personnes trans n\'est tenue, aucun employeur ne remplit de fiche, aucune base centrale n\'existe.</p>' +
+    '<button class="btn doux petit" onclick="copierTexte(' + JSON.stringify(l) + ')">Copier ma fiche</button> ' +
+    '<button class="btn clair petit" onclick="telechargerTexte(\'passeport-inclusion.txt\', ' + JSON.stringify(l) + ')">Télécharger (.txt)</button>';
+}
+function revoquerPasseport(){ if(!P) return; if(confirm('Révoquer et effacer ton passeport inclusion ? Le numéro sera perdu.')){ P.passeport = null; sauverProfil(); rendrePasseport(); } }
+
+/* ========== INITIALISATION ========== */
+function attribuerRefs(){
+  document.querySelectorAll('main [onclick]').forEach(el => {
+    const m = el.getAttribute('onclick').match(/^aller\('([^']+)'\)$/);
+    if(m) el.dataset.ref = m[1];
+  });
+}
+function rendreTout(){
+  if(P){ if(!P.favoris) P.favoris = []; }
+  majEntete(); rendreJournal(); rendreEntraide(); rendreSuiviAdmin(); rendreCorrections(); rendreAssos(); rendreMotsPersos(); rendrePasseport(); rendrePreuves(); armerVerrou();
+}
+function init(){
+  attribuerRefs(); construireCats(); appliquerCats();
+  document.body.classList.toggle('discret', !!etat.discret);
+  if(etat.discret) document.title = 'Notes';
+  if(etat.lang && etat.lang !== 'fr') changerLangue(etat.lang);
+  if($('langue')) $('langue').value = etat.lang || 'fr';
+  if($('btnDiscret')) $('btnDiscret').textContent = etat.discret ? 'Normal' : 'Discret';
+  initJournal(); initAssos(); genererLettre(); genererPlainte(); dessinerCarte();
+  chargerProfil();
+  if(P && P.code && sessionStorage.getItem('amg_deverrouille') !== courant) $('verrou').classList.add('ouvert');
+  rendreTout();
+  window.addEventListener('scroll', () => { const t = $('topbar'); if(t) t.classList.toggle('compact', window.scrollY > 140); }, {passive:true});
+  $('verrouCode').addEventListener('keydown', e => { if(e.key === 'Enter') tenterDeverrouillage(); });
+  document.querySelectorAll('.modal').forEach(m => m.addEventListener('click', e => { if(e.target === m) m.classList.remove('ouvert'); }));
+  document.addEventListener('keydown', e => { if(e.key === 'Escape'){ document.querySelectorAll('.modal.ouvert').forEach(m => m.classList.remove('ouvert')); } });
+  if(!S_get('amg_bienvenue', false)){ S_set('amg_bienvenue', true); }
+}
+init();
+</script>
+</body>
+</html>
